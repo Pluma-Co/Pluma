@@ -201,21 +201,25 @@ header {
 
 .kpi_vazamentosAtuais {
     display: flex;
+    flex-direction: column;
     align-items: center;
+    justify-content: flex-start;   /* antes: space-between */
+    gap: 10px;
     position: relative;
     width: 41vw;
     height: 510px;
-    overflow: auto;
+    overflow: hidden;
     padding: 10px;
     border: 1px solid #00000030;
     border-radius: 10px;
     box-shadow: 0px 4px 4px #00000030;
 }
 
-.kpi_vazamentosAtuais {
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 5px;
+#lista_vazamentos {
+    width: 100%;
+    max-height: 390px;
+    overflow-y: auto;
+    padding-right: 4px;
 }
 
 .kpi_vazamentosAtuais .titulo_kpi+p {

@@ -1,9 +1,9 @@
 var usinaModel = require("../models/usinaModel");
 
 function buscarUsinasPorEmpresa(req, res) {
-  var idUsuario = req.params.idUsuario;
+  var empresaId = req.params.empresaId;
 
-  usinaModel.buscarUsinasPorEmpresa(idUsuario).then((resultado) => {
+  usinaModel.buscarUsinasPorEmpresa(empresaId).then((resultado) => {
     if (resultado.length > 0) {
       res.status(200).json(resultado);
     } else {

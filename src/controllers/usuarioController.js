@@ -22,17 +22,14 @@ function autenticar(req, res) {
 
                         usinaModel.buscarUsinasPorEmpresa(resultadoAutenticar[0].empresaId)
                             .then((resultadoUsinas) => {
-                                if (resultadoUsinas.length > 0) {
-                                    res.json({
+                                res.status(200).json({
                                         id: resultadoAutenticar[0].id,
                                         email: resultadoAutenticar[0].email,
                                         nome: resultadoAutenticar[0].nome,
-                                        usinas: resultadoUsinas
+                                    empresaId: resultadoAutenticar[0].empresaId,
+                                    usinas: resultadoUsinas || []
                                     });
-                                } else {
-                                    res.status(204).json({ usinas: [] });
-                                }
-                            })
+                            });
                     } else if (resultadoAutenticar.length == 0) {
                         res.status(403).send("Email e/ou senha inválido(s)");
                     } else {
