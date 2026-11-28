@@ -16,4 +16,8 @@ router.get("/listarHistorico/:idUsina", function (req, res) {
     medidaController.listarHistorico(req, res);
 });
 
+router.get("/exibirDadosKpi/:idUsina", function (req, res) {
+    medidaController.exibirDadosKpi(req, res);
+});
+
 module.exports = router;
