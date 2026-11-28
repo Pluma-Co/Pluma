@@ -67,7 +67,7 @@
         <header>
             <div id="header_usuario">
                 <p class="header_usuario">
-                    Olá, <span id="nome_usuario">João</span>!
+                    Olá, <span id="b_usuario">João</span>!
                 </p>
             </div>
             <div id="header_usina">
@@ -236,7 +236,7 @@
                 response.json().then(function (resposta) {
                     console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
                     resposta.reverse();
-
+                    console.log('EXECUTANDO PLOTAR GRAFICO: ' + JSON.stringify(resposta))
                     plotarGrafico(resposta);
 
                 });
@@ -265,39 +265,7 @@
         let resultadoIDS = [1, 2];
 
 
-        let listaResultado = [
-            {
-                id: 1,
-                dtMedicao: '2026-10-11',
-                indiceGas: 200,
-                fkSensor: 1
-            },
-            {
-                id: 2,
-                dtMedicao: '2026-10-11',
-                indiceGas: 200,
-                fkSensor: 2
-            },
-            {
-                id: 2,
-                dtMedicao: '2026-10-11',
-                indiceGas: 200,
-                fkSensor: 2
-            },
-            {
-                id: 2,
-                dtMedicao: '2026-10-11',
-                indiceGas: 200,
-                fkSensor: 2
-            },
-            {
-                id: 1,
-                dtMedicao: '2026-10-11',
-                indiceGas: 200,
-                fkSensor: 1
-            },
-
-        ]
+        let listaResultado = resposta;
 
         let tamanhoTotal = listaResultado.length; // total de linhas do primeiro select
 
@@ -318,15 +286,17 @@
             for (let y = 0; y < tamanhoTotal; y++) {
                 let registroAtual = listaResultado[y];
 
-                if (registroAtual.fkSensor == idSensorAtual) {
+                if (registroAtual.sensorId == idSensorAtual) {
                     // registros sao ordenados em ordem decrescente
                     consultaTrada[i].registros.push({
+                        localSensor: registroAtual.localSensor,
                         dtMedicao: registroAtual.dtMedicao,
                         indiceGas: registroAtual.indiceGas
                     })
                 }
             }
         }
+        console.log(consultaTrada)
 
         // Criando estrutura para plotar gráfico - labels
         let labels = [];
