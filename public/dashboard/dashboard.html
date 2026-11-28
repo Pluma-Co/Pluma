@@ -312,7 +312,7 @@
             }
             // Percorre valores de gas para cada sensor e armazena
             sensor.medidas.forEach(medida => {
-                valores.push(medida.indiceGas)
+                valores.push(Number(medida.indiceGas))
             });
             // Registra dataset de cada sensor
             dados.datasets.push({
@@ -471,7 +471,7 @@
 
                             for (let j = 0; j < novoRegistro.length; j++) {
                                 if (dataset.sensorId == novoRegistro[j].sensorId) {
-                                    dataset.data.push(novoRegistro[j].indiceGas);
+                                    dataset.data.push(Number(novoRegistro[j].indiceGas));
                                     break;
                                 }
                             }
