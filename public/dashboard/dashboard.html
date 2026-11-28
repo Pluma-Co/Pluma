@@ -202,8 +202,6 @@
 
     let proximaAtualizacao;
 
-    window.onload = exibirAquariosDoUsuario();
-
     // plota as usinas que possui relacao com o usuario
     function plotarUsinas() {
         let usinas = JSON.parse(sessionStorage.USINAS);
@@ -219,7 +217,7 @@
     }
 
     // realiza primeira consulta com base na usina selecionada no select
-    function pegarIdUsina(){
+    function pegarIdUsina() {
         let idUsina = select_usina.value;
         primeiraConsulta(idUsina)
     }
@@ -235,9 +233,7 @@
             if (response.ok) {
                 response.json().then(function (resposta) {
                     console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
-                    resposta.reverse();
-                    console.log('EXECUTANDO PLOTAR GRAFICO: ' + JSON.stringify(resposta))
-                    plotarGrafico(resposta);
+                    plotarGrafico(resposta, idUsina);
 
                 });
             } else {
@@ -256,47 +252,40 @@
     // Esta função *plotarGrafico* usa os dados capturados na função anterior para criar o gráfico
     // Configura o gráfico (cores, tipo, etc), materializa-o na página e, 
     // A função *plotarGrafico* também invoca a função *atualizarGrafico*
-    function plotarGrafico(resposta) {
+    function plotarGrafico(resposta, idUsina) {
 
         console.log('iniciando plotagem do gráfico...');
-        //  123. 123.
 
-        // distinct do id
-        let resultadoIDS = [1, 2];
+        // Agrupa medicao por sensor e registra sensor
+        let sensores = [];
+        resposta.forEach(medicao => {
+            let sensorExiste = false;
 
+            for (let i = 0; i < sensores.length; i++) {
+                if (sensores[i].sensorId == medicao.sensorId) {
+                    sensorExiste = true;
+                    sensores[i].medidas.push({
+                        indiceGas: medicao.indiceGas,
+                        momento: medicao.momento_grafico
+                    });
+                    break;
+                };
+            };
 
-        let listaResultado = resposta;
+            if (!sensorExiste) {
+                sensores.push({
+                    sensorId: medicao.sensorId,
+                    localSensor: medicao.localSensor,
+                    medidas: [{
+                        indiceGas: medicao.indiceGas,
+                        momento: medicao.momento_grafico
+                    }]
+                });
+            };
+        });
 
-        let tamanhoTotal = listaResultado.length; // total de linhas do primeiro select
-
-    
-        let consultaTrada = [];
-
-        // primeiro loop, navega 
-        for (let i = 0; i < resultadoIDS.length; i++) {
-
-            let idSensorAtual = resultadoIDS[i] // pega o id vinculado a usina
-
-            consultaTrada.push({
-                id: idSensorAtual,
-                registros: []
-            })
-
-
-            for (let y = 0; y < tamanhoTotal; y++) {
-                let registroAtual = listaResultado[y];
-
-                if (registroAtual.sensorId == idSensorAtual) {
-                    // registros sao ordenados em ordem decrescente
-                    consultaTrada[i].registros.push({
-                        localSensor: registroAtual.localSensor,
-                        dtMedicao: registroAtual.dtMedicao,
-                        indiceGas: registroAtual.indiceGas
-                    })
-                }
-            }
-        }
-        console.log(consultaTrada)
+        console.log('Medidas agrupados por sensores');
+        console.log(sensores);
 
         // Criando estrutura para plotar gráfico - labels
         let labels = [];
@@ -304,25 +293,35 @@
         // Criando estrutura para plotar gráfico - dados
         let dados = {
             labels: labels,
-            datasets: [
-                {
-                    label: 'Temperatura',
-                    data: [],
-                    fill: false,
-                    borderColor: 'rgb(199, 52, 52)',
-                    tension: 0.1
-                }]
+            datasets: []
         };
 
         console.log('----------------------------------------------')
-        console.log('Estes dados foram recebidos pela funcao "obterDadosGrafico" e passados para "plotarGrafico":')
+        console.log('Estes dados foram recebidos pela funcao "primeiraConsulta" e passados para "plotarGrafico":')
         console.log(resposta)
 
         // Inserindo valores recebidos em estrutura para plotar o gráfico
-        for (i = 0; i < resposta.length; i++) {
-            var registro = resposta[i];
-            labels.push(registro.momento_grafico);
-            dados.datasets[0].data.push(registro.temperatura);
+        for (let i = 0; i < sensores.length; i++) {
+            let sensor = sensores[i];
+            let valores = [];
+            // Insere valores(horarios) das labels somente do primeiro sensor
+            if (i == 0) {
+                sensor.medidas.forEach(medida => {
+                    labels.push(medida.momento);
+                });
+            }
+            // Percorre valores de gas para cada sensor e armazena
+            sensor.medidas.forEach(medida => {
+                valores.push(medida.indiceGas)
+            });
+            // Registra dataset de cada sensor
+            dados.datasets.push({
+                sensorId: sensor.sensorId,
+                label: sensor.localSensor,
+                data: valores,
+                borderWidth: 3,
+                pointRadius: 2
+            })
         }
 
         console.log('----------------------------------------------')
@@ -337,47 +336,132 @@
         const config = {
             type: 'line',
             data: dados,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins:
+                {
+                    legend: {
+                        display: true,
+                        position: "bottom",
+                        labels: {
+                            color: "#333333",
+                            padding: 20,
+                            usePointStyle: true,
+                            pointStyle: "circle"
+                        }
+                    },
+                    annotation: {
+                        annotations: {
+                            Leve: {
+                                type: "line",
+                                yMin: 501,
+                                yMax: 501,
+                                borderColor: "green",
+                                borderWidth: 1,
+                                display: (context) => {
+                                    return context.chart.data.datasets.some((dataset) =>
+                                        dataset.data.some(
+                                            (valor) =>
+                                                typeof valor === "number" &&
+                                                Number.isFinite(valor) &&
+                                                valor >= 501,
+                                        ),
+                                    );
+                                },
+                            },
+                            Moderado: {
+                                type: "line",
+                                yMin: 2001,
+                                yMax: 2001,
+                                borderColor: "yellow",
+                                borderWidth: 1,
+                                display: (context) => {
+                                    return context.chart.data.datasets.some((dataset) =>
+                                        dataset.data.some(
+                                            (valor) =>
+                                                typeof valor === "number" &&
+                                                Number.isFinite(valor) &&
+                                                valor >= 2001,
+                                        ),
+                                    );
+                                },
+                            },
+                            Critico: {
+                                type: "line",
+                                yMin: 5001,
+                                yMax: 5001,
+                                borderColor: "red",
+                                borderWidth: 1,
+                                display: (context) => {
+                                    return context.chart.data.datasets.some((dataset) =>
+                                        dataset.data.some(
+                                            (valor) =>
+                                                typeof valor === "number" &&
+                                                Number.isFinite(valor) &&
+                                                valor >= 5001,
+                                        ),
+                                    );
+                                },
+                            },
+                        },
+                    },
+                    title: {
+                        display: true,
+                        text: "Vazamento em tempo real (ppm)",
+                        color: "#235347",
+                        font: {
+                            size: 18,
+                            weight: "bold",
+                        },
+                        padding: {
+                            top: 10,
+                            bottom: 20,
+                        },
+                    },
+                },
+
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: "Vazamento (ppm)",
+                        },
+                    },
+                },
+            },
         };
 
         // Adicionando gráfico criado em div na tela
         let myChart = new Chart(
-            document.getElementById(`myChartCanvas${idAquario}`),
+            document.getElementById(`grafico_vazamentos`),
             config
         );
 
 
         // chama a função para puxar apenas o ultimo registro
-        setTimeout(() => atualizarGrafico(idAquario, dados, myChart), 2000);
+        setTimeout(() => atualizarGrafico(idUsina, dados, myChart), 2000);
     }
 
-
-
-
-
-    
     // Esta função *atualizarGrafico* atualiza o gráfico que foi renderizado na página,
     // buscando a última medida inserida em tabela contendo as capturas, 
 
     //     Se quiser alterar a busca, ajuste as regras de negócio em src/controllers
     //     Para ajustar o "select", ajuste o comando sql em src/models
-    function atualizarGrafico(idAquario, dados, myChart) {
+    function atualizarGrafico(idUsina, dados, myChart) {
 
-
-
-        fetch(`/medidas/tempo-real/${idAquario}`, { cache: 'no-store' }).then(function (response) {
+        fetch(`/medidas/tempo-real/${idUsina}`, { cache: 'no-store' }).then(function (response) {
             if (response.ok) {
                 response.json().then(function (novoRegistro) {
 
-                    // obterdados(idAquario);
-                    // alertar(novoRegistro, idAquario);
-                    
-                    console.log(`Dados recebidos: ${JSON.stringify(novoRegistro)}`);
+                    console.log('Dados recebidos: ', novoRegistro);
                     console.log(`Dados atuais do gráfico:`);
                     console.log(dados);
 
-                    let avisoCaptura = document.getElementById(`avisoCaptura${idAquario}`)
-                    avisoCaptura.innerHTML = ""
-
+                    if (novoRegistro.length > 0) {
+                        
+                    }
 
                     if (novoRegistro[0].momento_grafico == dados.labels[dados.labels.length - 1]) {
                         console.log("---------------------------------------------------------------")
@@ -400,12 +484,12 @@
                     }
 
                     // Altere aqui o valor em ms se quiser que o gráfico atualize mais rápido ou mais devagar
-                    proximaAtualizacao = setTimeout(() => atualizarGrafico(idAquario, dados, myChart), 2000);
+                    proximaAtualizacao = setTimeout(() => atualizarGrafico(idUsina, dados, myChart), 2000);
                 });
             } else {
                 console.error('Nenhum dado encontrado ou erro na API');
                 // Altere aqui o valor em ms se quiser que o gráfico atualize mais rápido ou mais devagar
-                proximaAtualizacao = setTimeout(() => atualizarGrafico(idAquario, dados, myChart), 2000);
+                proximaAtualizacao = setTimeout(() => atualizarGrafico(idUsina, dados, myChart), 2000);
             }
         })
             .catch(function (error) {
@@ -500,7 +584,7 @@
 
     //     Se quiser alterar a busca, ajuste as regras de negócio em src/controllers
     //     Para ajustar o "select", ajuste o comando sql em src/models
-    function obterDadosGrafico(idAquario) {
+    function obterDadosGrafico(idUsina) {
 
         alterarTitulo(idAquario)
 
@@ -567,131 +651,131 @@
 
     }
 
-    new Chart(grafico_vazamentos, {
-        type: "line",
-        data: {
-            labels: ["00:00", "02:00", "04:00", "06:00", "08:00", "10:00"],
-            datasets: [
-                {
-                    label: "Armazenamento",
-                    data: [7302, 4533, 4364, 6758, 8675, 8433],
-                    borderWidth: 3,
-                    pointRadius: 2,
-                    backgroundColor: "rgb(112, 110, 231)",
-                    borderColor: "rgb(112, 110, 231)",
-                },
-                {
-                    label: "Purificação",
-                    data: [2538, 4737, 2353, 3643, 2352, 3787],
-                    borderWidth: 3,
-                    pointRadius: 2,
-                    backgroundColor: "rgb(85, 196, 174)",
-                    borderColor: "rgb(85, 196, 174)",
-                },
-                {
-                    label: "Compressor",
-                    data: [880, 170, 820, 580, 260, 340],
-                    borderWidth: 3,
-                    pointRadius: 2,
-                    backgroundColor: "rgb(255, 146, 138)",
-                    borderColor: "rgb(255, 146, 138)",
-                },
-            ],
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins:
-            {
-                legend: {
-                    display: true,
-                    position: "bottom",
-                    labels: {
-                        color: "#333333",
-                        padding: 20,
-                        usePointStyle: true,
-                        pointStyle: "circle"
-                    }
-                },
-                annotation: {
-                    annotations: {
-                        Leve: {
-                            type: "line",
-                            yMin: 501,
-                            yMax: 501,
-                            borderColor: "green",
-                            borderWidth: 1,
-                            display: (context) => {
-                                return context.chart.data.datasets.some((dataset) =>
-                                    dataset.data.some(
-                                        (valor) =>
-                                            typeof valor === "number" &&
-                                            Number.isFinite(valor) &&
-                                            valor >= 501,
-                                    ),
-                                );
-                            },
-                        },
-                        Moderado: {
-                            type: "line",
-                            yMin: 2001,
-                            yMax: 2001,
-                            borderColor: "yellow",
-                            borderWidth: 1,
-                            display: (context) => {
-                                return context.chart.data.datasets.some((dataset) =>
-                                    dataset.data.some(
-                                        (valor) =>
-                                            typeof valor === "number" &&
-                                            Number.isFinite(valor) &&
-                                            valor >= 2001,
-                                    ),
-                                );
-                            },
-                        },
-                        Critico: {
-                            type: "line",
-                            yMin: 5001,
-                            yMax: 5001,
-                            borderColor: "red",
-                            borderWidth: 1,
-                            display: (context) => {
-                                return context.chart.data.datasets.some((dataset) =>
-                                    dataset.data.some(
-                                        (valor) =>
-                                            typeof valor === "number" &&
-                                            Number.isFinite(valor) &&
-                                            valor >= 5001,
-                                    ),
-                                );
-                            },
-                        },
-                    },
-                },
-                title: {
-                    display: true,
-                    text: "Vazamento em tempo real (ppm)",
-                    color: "#235347",
-                    font: {
-                        size: 18,
-                        weight: "bold",
-                    },
-                    padding: {
-                        top: 10,
-                        bottom: 20,
-                    },
-                },
-            },
+    // new Chart(grafico_vazamentos, {
+    //     type: "line",
+    //     data: {
+    //         labels: ["00:00", "02:00", "04:00", "06:00", "08:00", "10:00"],
+    //         datasets: [
+    //             {
+    //                 label: "Armazenamento",
+    //                 data: [7302, 4533, 4364, 6758, 8675, 8433],
+    //                 borderWidth: 3,
+    //                 pointRadius: 2,
+    //                 backgroundColor: "rgb(112, 110, 231)",
+    //                 borderColor: "rgb(112, 110, 231)",
+    //             },
+    //             {
+    //                 label: "Purificação",
+    //                 data: [2538, 4737, 2353, 3643, 2352, 3787],
+    //                 borderWidth: 3,
+    //                 pointRadius: 2,
+    //                 backgroundColor: "rgb(85, 196, 174)",
+    //                 borderColor: "rgb(85, 196, 174)",
+    //             },
+    //             {
+    //                 label: "Compressor",
+    //                 data: [880, 170, 820, 580, 260, 340],
+    //                 borderWidth: 3,
+    //                 pointRadius: 2,
+    //                 backgroundColor: "rgb(255, 146, 138)",
+    //                 borderColor: "rgb(255, 146, 138)",
+    //             },
+    //         ],
+    //     },
+    //     options: {
+    //         responsive: true,
+    //         maintainAspectRatio: false,
+    //         plugins:
+    //         {
+    //             legend: {
+    //                 display: true,
+    //                 position: "bottom",
+    //                 labels: {
+    //                     color: "#333333",
+    //                     padding: 20,
+    //                     usePointStyle: true,
+    //                     pointStyle: "circle"
+    //                 }
+    //             },
+    //             annotation: {
+    //                 annotations: {
+    //                     Leve: {
+    //                         type: "line",
+    //                         yMin: 501,
+    //                         yMax: 501,
+    //                         borderColor: "green",
+    //                         borderWidth: 1,
+    //                         display: (context) => {
+    //                             return context.chart.data.datasets.some((dataset) =>
+    //                                 dataset.data.some(
+    //                                     (valor) =>
+    //                                         typeof valor === "number" &&
+    //                                         Number.isFinite(valor) &&
+    //                                         valor >= 501,
+    //                                 ),
+    //                             );
+    //                         },
+    //                     },
+    //                     Moderado: {
+    //                         type: "line",
+    //                         yMin: 2001,
+    //                         yMax: 2001,
+    //                         borderColor: "yellow",
+    //                         borderWidth: 1,
+    //                         display: (context) => {
+    //                             return context.chart.data.datasets.some((dataset) =>
+    //                                 dataset.data.some(
+    //                                     (valor) =>
+    //                                         typeof valor === "number" &&
+    //                                         Number.isFinite(valor) &&
+    //                                         valor >= 2001,
+    //                                 ),
+    //                             );
+    //                         },
+    //                     },
+    //                     Critico: {
+    //                         type: "line",
+    //                         yMin: 5001,
+    //                         yMax: 5001,
+    //                         borderColor: "red",
+    //                         borderWidth: 1,
+    //                         display: (context) => {
+    //                             return context.chart.data.datasets.some((dataset) =>
+    //                                 dataset.data.some(
+    //                                     (valor) =>
+    //                                         typeof valor === "number" &&
+    //                                         Number.isFinite(valor) &&
+    //                                         valor >= 5001,
+    //                                 ),
+    //                             );
+    //                         },
+    //                     },
+    //                 },
+    //             },
+    //             title: {
+    //                 display: true,
+    //                 text: "Vazamento em tempo real (ppm)",
+    //                 color: "#235347",
+    //                 font: {
+    //                     size: 18,
+    //                     weight: "bold",
+    //                 },
+    //                 padding: {
+    //                     top: 10,
+    //                     bottom: 20,
+    //                 },
+    //             },
+    //         },
 
-            scales: {
-                y: {
-                    beginAtZero: true,
-                    title: {
-                        display: true,
-                        text: "Vazamento (ppm)",
-                    },
-                },
-            },
-        },
-    });
+    //         scales: {
+    //             y: {
+    //                 beginAtZero: true,
+    //                 title: {
+    //                     display: true,
+    //                     text: "Vazamento (ppm)",
+    //                 },
+    //             },
+    //         },
+    //     },
+    // });
 </script>
