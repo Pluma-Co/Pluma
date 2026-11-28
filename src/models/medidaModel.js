@@ -57,8 +57,21 @@ function listarHistorico(idUsina) {
     return database.executar(instrucaoSql);
 }
 
+function exibirDadosKpi(idUsina) {
+
+    var instrucaoSql = `SELECT *
+                    FROM vwVazamentosKpi
+                    WHERE idUsina = ${idUsina}
+                    `;
+                            
+
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    return database.executar(instrucaoSql);
+}
+
 module.exports = {
     buscarUltimasMedidas,
     buscarMedidasEmTempoReal,
-    listarHistorico
+    listarHistorico,
+    exibirDadosKpi
 }
