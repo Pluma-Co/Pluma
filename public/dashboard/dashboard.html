@@ -459,26 +459,28 @@
                     console.log(`Dados atuais do gráfico:`);
                     console.log(dados);
 
-                    if (novoRegistro.length > 0) {
-                        
-                    }
-
                     if (novoRegistro[0].momento_grafico == dados.labels[dados.labels.length - 1]) {
                         console.log("---------------------------------------------------------------")
                         console.log("Como não há dados novos para captura, o gráfico não atualizará.")
-                        avisoCaptura.innerHTML = "<i class='fa-solid fa-triangle-exclamation'></i> Foi trazido o dado mais atual capturado pelo sensor. <br> Como não há dados novos a exibir, o gráfico não atualizará."
-                        console.log("Horário do novo dado capturado:")
-                        console.log(novoRegistro[0].momento_grafico)
                         console.log("Horário do último dado capturado:")
                         console.log(dados.labels[dados.labels.length - 1])
                         console.log("---------------------------------------------------------------")
                     } else {
+                        for (let i = 0; i < dados.datasets.length; i++) {
+                            let dataset = dados.datasets[i];
+
+                            for (let j = 0; j < novoRegistro.length; j++) {
+                                if (dataset.sensorId == novoRegistro[j].sensorId) {
+                                    dataset.data.push(novoRegistro[j].indiceGas);
+                                    break;
+                                }
+                            }
+
+                            dataset.data.shift();
+                        }
                         // tirando e colocando valores no gráfico
                         dados.labels.shift(); // apagar o primeiro
                         dados.labels.push(novoRegistro[0].momento_grafico); // incluir um novo momento
-
-                        dados.datasets[0].data.shift();  // apagar o primeiro de temperatura
-                        dados.datasets[0].data.push(novoRegistro[0].temperatura); // incluir uma nova medida de temperatura
 
                         myChart.update();
                     }
