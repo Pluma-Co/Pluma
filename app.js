@@ -18,7 +18,7 @@ var app = express();
 var usuarioRouter = require("./src/routes/usuarios");
 var empresasRouter = require("./src/routes/empresas");
 var usinasRouter = require("./src/routes/usinas");
-// var sensoresRouter = require("./src/routes/sensores");
+var medidasRouter = require("./src/routes/medidas");
 // var vazamentosRouter = require("./src/routes/vazamentos");
 
 app.use(express.json());
@@ -30,7 +30,7 @@ app.use(cors());
 app.use("/usuarios", usuarioRouter);
 app.use("/empresas", empresasRouter);
 app.use("/usinas", usinasRouter);
-// app.use("/sensores", sensoresRouter);
+app.use("/medidas", medidasRouter);
 // app.use("/vazamentos", vazamentosRouter);
 
 app.listen(PORTA_APP, function () {

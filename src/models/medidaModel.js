@@ -1,27 +1,45 @@
 var database = require("../database/config");
 
-function buscarUltimasMedidas(idAquario, limite_linhas) {
+function buscarUltimasMedidas(idUsina, limite_linhas) {
 
     var instrucaoSql = `SELECT 
-                        temperatura,
-                        momento,
-                        DATE_FORMAT(momento,'%H:%i:%s') as momento_grafico
-                    FROM medida
-                    WHERE fk_aquario = ${idAquario}
-                    ORDER BY id DESC LIMIT ${limite_linhas}`;
+                        s.id AS sensorId,
+                        s.localInstalacao AS localSensor,
+                        m.indiceGas,
+                        DATE_FORMAT(m.dtMedicao, '%H:%i:%s') AS momento_grafico,
+                        m.dtMedicao
+                    FROM medicao m
+                    JOIN sensor s ON s.id = m.fkSensor
+                    WHERE s.fkUsina = ${ idUsina }
+                        AND(
+                            SELECT COUNT(*)
+                            FROM medicao m2
+                            WHERE m2.fkSensor = m.fkSensor
+                            AND m2.dtMedicao > m.dtMedicao
+                        ) < ${ limite_linhas }
+                    ORDER BY s.id`;
 
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);
 }
 
-function buscarMedidasEmTempoReal(idAquario) {
+function buscarMedidasEmTempoReal(idUsina) {
 
-    var instrucaoSql = `SELECT 
-                        temperatura,
-                        DATE_FORMAT(momento,'%H:%i:%s') as momento_grafico, 
-                        fk_aquario 
-                        FROM medida WHERE fk_aquario = ${idAquario} 
-                    ORDER BY id DESC LIMIT 1`;
+    var instrucaoSql = `SELECT
+                            s.id AS sensorId,
+                            s.localInstalacao AS localSensor,
+                            m.indiceGas,
+                            DATE_FORMAT(m.dtMedicao, '%H:%i:%s') AS momento_grafico,
+                             m.dtMedicao
+                        FROM sensor s
+                        JOIN medicao m ON m.fkSensor = s.id
+                        WHERE s.fkUsina = ${ idUsina }
+                            AND m.dtMedicao = (
+                                SELECT MAX(m2.dtMedicao)
+                                FROM medicao m2
+                                WHERE m2.fkSensor = s.id)
+                        ORDER BY s.id`;
+                            
 
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);
