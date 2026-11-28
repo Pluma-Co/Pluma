@@ -45,7 +45,20 @@ function buscarMedidasEmTempoReal(idUsina) {
     return database.executar(instrucaoSql);
 }
 
+function listarHistorico(idUsina) {
+
+    var instrucaoSql = `SELECT usina, local, vazamento, duracao, data
+                    FROM vwHistoricoVazamentos
+                    WHERE idUsina = ${idUsina}
+                    ORDER BY dataFim DESC;`;
+                            
+
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    return database.executar(instrucaoSql);
+}
+
 module.exports = {
     buscarUltimasMedidas,
-    buscarMedidasEmTempoReal
+    buscarMedidasEmTempoReal,
+    listarHistorico
 }

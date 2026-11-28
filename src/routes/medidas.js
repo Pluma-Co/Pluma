@@ -9,6 +9,11 @@ router.get("/ultimas/:idUsina", function (req, res) {
 
 router.get("/tempo-real/:idUsina", function (req, res) {
     medidaController.buscarMedidasEmTempoReal(req, res);
-})
+});
+
+
+router.get("/listarHistorico/:idUsina", function (req, res) {
+    medidaController.listarHistorico(req, res);
+});
 
 module.exports = router;
