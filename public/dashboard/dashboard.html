@@ -186,7 +186,7 @@
                     </div>
                 </div>
             </div>
-            <div class="dashboard_grafico">
+            <div class="dashboard_grafico" id="dashboard_grafico">
                 <canvas id="grafico_vazamentos"></canvas>
             </div>
         </div>
@@ -233,7 +233,9 @@
             if (response.ok) {
                 response.json().then(function (resposta) {
                     console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
+                    dashboard_grafico.innerHTML = '<canvas id="grafico_vazamentos"></canvas>'; // destrói gráfico antigo caso ja exista
                     plotarGrafico(resposta, idUsina);
+
 
                 });
             } else {
@@ -451,6 +453,7 @@
     //     Para ajustar o "select", ajuste o comando sql em src/models
     function atualizarGrafico(idUsina, dados, myChart) {
 
+
         fetch(`/medidas/tempo-real/${idUsina}`, { cache: 'no-store' }).then(function (response) {
             if (response.ok) {
                 response.json().then(function (novoRegistro) {
@@ -483,6 +486,8 @@
                         dados.labels.push(novoRegistro[0].momento_grafico); // incluir um novo momento
 
                         myChart.update();
+
+                        exibirDadosKpi(idUsina);
                     }
 
                     // Altere aqui o valor em ms se quiser que o gráfico atualize mais rápido ou mais devagar
@@ -508,6 +513,7 @@
                           sensores_criticos.innerHTML = `${resposta[0].qtdCritico}`
                           sensores_moderados.innerHTML = `${resposta[0].qtdModerado}`
                           sensores_leves.innerHTML = `${resposta[0].qtdLeve}`
+                          sensores_normais.innerHTML = `${resposta[0].qtdNormal}`
                 });
             } else {
                 console.error('Nenhum dado encontrado ou erro na API');
