@@ -54,7 +54,7 @@
                         <p class="sidebar_paginas">Configurações</p>
                     </li>
                 </a>
-                <a href="index.html">
+                <a href="../index.html">
                     <li class="li_icons">
                         <img src="../assets/icons/logout.svg" class="sidebar_icons" />
                         <p class="sidebar_paginas">Sair</p>
@@ -191,7 +191,6 @@
 
         fetch(`/medidas/ultimas/${idUsina}`, { cache: 'no-store' }).then(function (response) {
             if (response.ok) {
-                console.log('aquiiiiiiiiiiiiiii', response);
                 if (response.statusText === "No Content") {
                     sensores_criticos.innerHTML = `0`;
                     sensores_moderados.innerHTML = `0`;
