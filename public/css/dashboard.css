@@ -214,7 +214,6 @@ header {
 
 .kpi_vazamentosAtuais {
     flex-direction: column;
-    justify-content: space-between;
     gap: 5px;
 }
 
@@ -294,12 +293,23 @@ header {
 #vazamento_leve,
 #status_leve {
     font-weight: bolder;
-    color: #346B09;
+    color: #706EE7;
 }
 
 #circulo_leve {
-    background-color: #346B09;
+    background-color: #706EE7;
 }
+
+#vazamento_normal,
+#status_normal {
+    font-weight: bolder;
+    color: #164636;
+}
+
+#circulo_normal {
+    background-color: #164636;
+}
+
 
 /* ---------- Histórico de vazamentos ---------- */
 .tbHistorico {

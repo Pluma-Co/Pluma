@@ -101,88 +101,48 @@
             <div class="kpi_vazamentosAtuais">
                 <p class="titulo_kpi" style="margin-top: 10px;">Locais com Vazamento</p>
                 <p style="margin-bottom: 10px;">Em tempo real</p>
-                <div class="div_status">
-                    <div class="status_cabecalho">
-                        <div class="status_alerta">
-                            <div id="circulo_critico" class="circulo_status"></div>
-                            <p class="status_subtitulo info_kpi">Armazenamento</p>
+                <div id="kpi_vazamentosAtuais">
+                    <div class="div_status">
+                        <div class="status_cabecalho">
+                            <div class="status_alerta">
+                                <div id="circulo_critico" class="circulo_status"></div>
+                                <p class="status_subtitulo info_kpi">Armazenamento</p>
+                            </div>
+                            <span class="status_subtitulo">Vazamento Atual<br />
+                                <span id="vazamento_critico">8433 ppm</span>
+                            </span>
+                            <span class="status_subtitulo">Status<br />
+                                <span id="status_critico">Crítico</span>
+                            </span>
                         </div>
-                        <span class="status_subtitulo">Vazamento Atual<br />
-                            <span id="vazamento_critico">8433 ppm</span>
-                        </span>
-                        <span class="status_subtitulo">Status<br />
-                            <span id="status_critico">Crítico</span>
-                        </span>
                     </div>
-                </div>
-                <div class="div_status">
-                    <div class="status_cabecalho">
-                        <div class="status_alerta">
-                            <div id="circulo_moderado" class="circulo_status"></div>
-                            <p class="status_subtitulo info_kpi">Purificação</p>
+                    <div class="div_status">
+                        <div class="status_cabecalho">
+                            <div class="status_alerta">
+                                <div id="circulo_moderado" class="circulo_status"></div>
+                                <p class="status_subtitulo info_kpi">Purificação</p>
+                            </div>
+                            <span class="status_subtitulo">Vazamento Atual<br />
+                                <span id="vazamento_moderado">3787 ppm</span>
+                            </span>
+                            <span class="status_subtitulo">Status<br />
+                                <span id="status_moderado">Moderado</span>
+                            </span>
                         </div>
-                        <span class="status_subtitulo">Vazamento Atual<br />
-                            <span id="vazamento_moderado">3787 ppm</span>
-                        </span>
-                        <span class="status_subtitulo">Status<br />
-                            <span id="status_moderado">Moderado</span>
-                        </span>
                     </div>
-                </div>
-                <div class="div_status">
-                    <div class="status_cabecalho">
-                        <div class="status_alerta">
-                            <div id="circulo_leve" class="circulo_status"></div>
-                            <p class="status_subtitulo info_kpi">Compressor</p>
+                    <div class="div_status">
+                        <div class="status_cabecalho">
+                            <div class="status_alerta">
+                                <div id="circulo_leve" class="circulo_status"></div>
+                                <p class="status_subtitulo info_kpi">Compressor</p>
+                            </div>
+                            <span class="status_subtitulo">Vazamento Atual<br />
+                                <span id="vazamento_leve">340 ppm</span>
+                            </span>
+                            <span class="status_subtitulo">Status<br />
+                                <span id="status_leve">Leve</span>
+                            </span>
                         </div>
-                        <span class="status_subtitulo">Vazamento Atual<br />
-                            <span id="vazamento_leve">340 ppm</span>
-                        </span>
-                        <span class="status_subtitulo">Status<br />
-                            <span id="status_leve">Leve</span>
-                        </span>
-                    </div>
-                </div>
-                <div class="div_status">
-                    <div class="status_cabecalho">
-                        <div class="status_alerta">
-                            <div id="circulo_leve" class="circulo_status"></div>
-                            <p class="status_subtitulo info_kpi">Compressor</p>
-                        </div>
-                        <span class="status_subtitulo">Vazamento Atual<br />
-                            <span id="vazamento_leve">340 ppm</span>
-                        </span>
-                        <span class="status_subtitulo">Status<br />
-                            <span id="status_leve">Leve</span>
-                        </span>
-                    </div>
-                </div>
-                <div class="div_status">
-                    <div class="status_cabecalho">
-                        <div class="status_alerta">
-                            <div id="circulo_leve" class="circulo_status"></div>
-                            <p class="status_subtitulo info_kpi">Compressor</p>
-                        </div>
-                        <span class="status_subtitulo">Vazamento Atual<br />
-                            <span id="vazamento_leve">340 ppm</span>
-                        </span>
-                        <span class="status_subtitulo">Status<br />
-                            <span id="status_leve">Leve</span>
-                        </span>
-                    </div>
-                </div>
-                <div class="div_status">
-                    <div class="status_cabecalho">
-                        <div class="status_alerta">
-                            <div id="circulo_leve" class="circulo_status"></div>
-                            <p class="status_subtitulo info_kpi">Compressor</p>
-                        </div>
-                        <span class="status_subtitulo">Vazamento Atual<br />
-                            <span id="vazamento_leve">340 ppm</span>
-                        </span>
-                        <span class="status_subtitulo">Status<br />
-                            <span id="status_leve">Leve</span>
-                        </span>
                     </div>
                 </div>
             </div>
@@ -235,7 +195,6 @@
                     console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
                     dashboard_grafico.innerHTML = '<canvas id="grafico_vazamentos"></canvas>'; // destrói gráfico antigo caso ja exista
                     plotarGrafico(resposta, idUsina);
-
 
                 });
             } else {
@@ -359,7 +318,7 @@
                                 type: "line",
                                 yMin: 501,
                                 yMax: 501,
-                                borderColor: "green",
+                                borderColor: "purple",
                                 borderWidth: 1,
                                 display: (context) => {
                                     return context.chart.data.datasets.some((dataset) =>
@@ -441,6 +400,7 @@
             config
         );
 
+        atualizaKpi(dados);
 
         // chama a função para puxar apenas o ultimo registro
         setTimeout(() => atualizarGrafico(idUsina, dados, myChart), 2000);
@@ -488,6 +448,7 @@
                         myChart.update();
 
                         exibirDadosKpi(idUsina);
+                        atualizaKpi(dados);
                     }
 
                     // Altere aqui o valor em ms se quiser que o gráfico atualize mais rápido ou mais devagar
@@ -506,25 +467,119 @@
     }
 
     function exibirDadosKpi(idUsina) {
-         fetch(`/medidas/exibirDadosKpi/${idUsina}`, { cache: 'no-store' }).then(function (response) {
+        fetch(`/medidas/exibirDadosKpi/${idUsina}`, { cache: 'no-store' }).then(function (response) {
             if (response.ok) {
                 response.json().then(function (resposta) {
                     console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
-                          sensores_criticos.innerHTML = `${resposta[0].qtdCritico}`
-                          sensores_moderados.innerHTML = `${resposta[0].qtdModerado}`
-                          sensores_leves.innerHTML = `${resposta[0].qtdLeve}`
-                          sensores_normais.innerHTML = `${resposta[0].qtdNormal}`
+                    sensores_criticos.innerHTML = `${resposta[0].qtdCritico}`
+                    sensores_moderados.innerHTML = `${resposta[0].qtdModerado}`
+                    sensores_leves.innerHTML = `${resposta[0].qtdLeve}`
+                    sensores_normais.innerHTML = `${resposta[0].qtdNormal}`
                 });
             } else {
                 console.error('Nenhum dado encontrado ou erro na API');
             }
-            
+
         })
             .catch(function (error) {
                 console.error(`Erro na obtenção dos dados p/ gráfico: ${error.message}`);
             });
 
     }
+
+    function atualizaKpi(dados) {
+        let leituras = [];
+        dados.datasets.forEach(dataset => {
+            let local = dataset.label;
+            let data = dataset.data[dataset.data.length - 1];
+            leituras.push({
+                local,
+                data
+            });
+        });
+
+        for (let i = 0; i < leituras.length; i++) {
+            for (let j = 0; j < leituras.length - 1; j++) {
+                if (leituras[j].data < leituras[j + 1].data) {
+                    let auxiliar = leituras[j];
+                    leituras[j] = leituras[j + 1];
+                    leituras[j + 1] = auxiliar;
+                }
+            }
+        }
+
+        const kpi_vazamentosAtuais = document.getElementById("kpi_vazamentosAtuais");
+        let msg = '';
+        for (let i = 0; i < leituras.length; i++) {
+            const data = leituras[i].data;
+            if (data >= 5000) {
+                msg += `<div class="div_status">
+                        <div class="status_cabecalho">
+                            <div class="status_alerta">
+                                <div id="circulo_critico" class="circulo_status"></div>
+                                <p class="status_subtitulo info_kpi">${leituras[i].local}</p>
+                            </div>
+                            <span class="status_subtitulo">Vazamento Atual<br />
+                                <span id="vazamento_critico">${data} ppm</span>
+                            </span>
+                            <span class="status_subtitulo">Status<br />
+                                <span id="status_critico">Crítico</span>
+                            </span>
+                        </div>
+                    </div>`;
+            } else if (data >= 2000) {
+                msg += `<div class="div_status">
+                        <div class="status_cabecalho">
+                            <div class="status_alerta">
+                                <div id="circulo_moderado" class="circulo_status"></div>
+                                <p class="status_subtitulo info_kpi">${leituras[i].local}</p>
+                            </div>
+                            <span class="status_subtitulo">Vazamento Atual<br />
+                                <span id="vazamento_moderado">${data} ppm</span>
+                            </span>
+                            <span class="status_subtitulo">Status<br />
+                                <span id="status_moderado">Moderado</span>
+                            </span>
+                        </div>
+                    </div>`;
+            } else if (data >= 500) {
+                msg += `<div class="div_status">
+                        <div class="status_cabecalho">
+                            <div class="status_alerta">
+                                <div id="circulo_leve" class="circulo_status"></div>
+                                <p class="status_subtitulo info_kpi">${leituras[i].local}</p>
+                            </div>
+                            <span class="status_subtitulo">Vazamento Atual<br />
+                                <span id="vazamento_leve">${data} ppm</span>
+                            </span>
+                            <span class="status_subtitulo">Status<br />
+                                <span id="status_leve">Leve</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>`;
+            } else {
+                msg += `<div class="div_status">
+                        <div class="status_cabecalho">
+                            <div class="status_alerta">
+                                <div id="circulo_normal" class="circulo_status"></div>
+                                <p class="status_subtitulo info_kpi">${leituras[i].local}</p>
+                            </div>
+                            <span class="status_subtitulo">Vazamento Atual<br />
+                                <span id="vazamento_normal">${data} ppm</span>
+                            </span>
+                            <span class="status_subtitulo">Status<br />
+                                <span id="status_normal">Normal</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>`;
+            }
+        }
+
+        kpi_vazamentosAtuais.innerHTML = msg;
+    }
+    
 
 
     // O gráfico é construído com três funções:
@@ -538,7 +593,7 @@
 
     //     Se quiser alterar a busca, ajuste as regras de negócio em src/controllers
     //     Para ajustar o "select", ajuste o comando sql em src/models
-    
+
 </script>
 
 <script>
