@@ -191,12 +191,21 @@
 
         fetch(`/medidas/ultimas/${idUsina}`, { cache: 'no-store' }).then(function (response) {
             if (response.ok) {
-                response.json().then(function (resposta) {
-                    console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
-                    dashboard_grafico.innerHTML = '<canvas id="grafico_vazamentos"></canvas>'; // destrói gráfico antigo caso ja exista
-                    plotarGrafico(resposta, idUsina);
-
-                });
+                console.log('aquiiiiiiiiiiiiiii', response);
+                if (response.statusText === "No Content") {
+                    sensores_criticos.innerHTML = `0`;
+                    sensores_moderados.innerHTML = `0`;
+                    sensores_leves.innerHTML = `0`;
+                    sensores_normais.innerHTML = `0`;
+                    kpi_vazamentosAtuais.innerHTML = `<p>Sem leituras<p>`;
+                    dashboard_grafico.innerHTML = '<p>Não possui dados para o gráfico</p>'; // destrói gráfico antigo caso ja exista
+                } else {
+                    response.json().then(function (resposta) {
+                        console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
+                        dashboard_grafico.innerHTML = '<canvas id="grafico_vazamentos"></canvas>'; // destrói gráfico antigo caso ja exista
+                        plotarGrafico(resposta, idUsina);
+                    });
+                }
             } else {
                 console.error('Nenhum dado encontrado ou erro na API');
             }
@@ -579,7 +588,7 @@
 
         kpi_vazamentosAtuais.innerHTML = msg;
     }
-    
+
 
 
     // O gráfico é construído com três funções:
