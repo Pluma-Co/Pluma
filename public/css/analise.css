@@ -83,7 +83,7 @@ main {
     align-items: center;
     justify-content: space-between;
     width: 88vw;
-    height: 6vh;
+    height: 8.7vh;
     padding: 0 2vw;
     border-bottom: solid 1px #00000030;
 }
@@ -134,7 +134,7 @@ main {
 #div_kpis {
     display: flex;
     justify-content: space-evenly;
-    margin: 1.5vh 0;
+    margin: 2vh 0;
 }
 
 .div_kpi {
@@ -143,7 +143,7 @@ main {
     align-items: start;
     justify-content: space-evenly;
     width: 19vw;
-    height: 15vh;
+    height: 20vh;
     border: 1px solid #00000030;
     border-radius: 10px;
     padding-left: 15px;
@@ -180,21 +180,17 @@ main {
     height: 76vh;
 }
 
-.dashboard_grafico,
-.kpi_vazamentosAtuais {
+.dashboard_grafico{
     display: flex;
+    justify-content: center;
     align-items: center;
     position: relative;
     width: 41vw;
-    height: 36vh;
+    height: 60vh;
     padding: 10px;
     border: 1px solid #00000030;
     border-radius: 10px;
     box-shadow: 0px 4px 4px #00000030;
-}
-
-.dashboard_grafico {
-    justify-content: center;
 }
 
 .kpi_vazamentosAtuais {
@@ -211,72 +207,4 @@ main {
 
 #grafico_vazamentos {
     width: 50px;
-}
-
-/* Status dos vazamentos atuais */
-.div_status {
-    display: flex;
-    justify-content: space-evenly;
-    width: 37vw;
-    height: 7.5vh;
-    border: 1px solid #00000030;
-    border-radius: 10px;
-    gap: 10px;
-    box-shadow: 0px 4px 4px #00000030;
-}
-
-.status_cabecalho {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 90%;
-}
-
-.status_alerta {
-    display: flex;
-    align-items: center;
-    width: 13vw;
-    justify-content: space-between;
-}
-
-.status_subtitulo {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    font-size: 1.1vw;
-    color: #739086;
-}
-
-.circulo_status {
-    width: 20px;
-    height: 20px;
-    background-color: #164636;
-    border-radius: 100%;
-}
-
-#circulo_critico {
-    background-color: red;
-}
-
-#vazamento_critico, #status_critico {
-    font-weight: bolder;
-    color: red;
-}
-
-#vazamento_moderado, #status_moderado {
-    font-weight: bolder;
-    color: #FFCC00;
-}
-
-#circulo_moderado {
-    background-color: #FFCC00;
-}
-
-#vazamento_leve, #status_leve {
-    font-weight: bolder;
-    color: #346B09;
-}
-
-#circulo_leve {
-    background-color: #346B09;
 }
