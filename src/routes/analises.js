@@ -3,8 +3,8 @@ var router = express.Router();
 
 var analisesController = require("../controllers/analisesController");
 
-router.get("/ultimas/:idUsina", function (req, res) {
-    analisesController.buscarUltimasMedidas(req, res);
+router.get("/gasPerdido/:idUsina/:periodo", function (req, res) {
+    analisesController.vazamentoTotal(req, res);
 });
 
 router.get("/tempo-real/:idUsina", function (req, res) {

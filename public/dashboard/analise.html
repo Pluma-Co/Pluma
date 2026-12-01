@@ -77,8 +77,7 @@
       </div>
       <div id="header_usina">
         <span class="header_span">Selecione a usina:</span>
-        <select id="select_usina">
-          <option value="" selected disabled></option>
+        <select id="select_usina" onchange="atualizarTela()">
         </select>
       </div>
       <div id="header_filtro">
@@ -143,19 +142,26 @@
 
     const btnHoje = document.getElementById("btn_hoje");
     const btnMes = document.getElementById("btn_mes");
+    let periodo = 1;
 
-    function filtrarDia(){
+    function filtrarDia() {
+      periodo = 1;
       btnHoje.style.backgroundColor = "#164636E6";
       btnHoje.style.color = "white";
       btnMes.style.backgroundColor = "white";
       btnMes.style.color = "#164636E6";
+
+      atualizarTela();
     }
 
-    function filtrarMes(){
+    function filtrarMes() {
+      periodo = 2;
       btnMes.style.backgroundColor = "#164636E6";
       btnMes.style.color = "white";
       btnHoje.style.backgroundColor = "white";
       btnHoje.style.color = "#164636E6";
+
+      atualizarTela();
     }
 
     function plotarUsinas() {
@@ -169,6 +175,8 @@
           select_usina.innerHTML += `<option value="${usinas[i].id}" >${usinas[i].nome}</option>`
         }
       }
+
+      atualizarTela();
     }
 
 

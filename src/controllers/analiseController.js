@@ -1,14 +1,21 @@
 var analiseModel = require("../models/analiseModel");
 
-function buscarUltimasMedidas(req, res) {
+const fatorM3 = 50000;
 
-    const limite_linhas = 7;
+function vazamentoTotal(req, res) {
 
     var idUsina = req.params.idUsina;
+    var periodo = req.params.periodo;
 
-    console.log(`Recuperando as ultimas ${limite_linhas} medidas`);
+    if (periodo == 1) {
+        periodo = 'DATE(NOW())'
+    } else if (periodo == 2) {
+        periodo = 'DATE_SUB(NOW(), INTERVAL 30 DAY)'
+    }
 
-    analiseModel.buscarUltimasMedidas(idUsina, limite_linhas).then(function (resultado) {
+    console.log(`Buscando KPI de vazamentoTotal no periodo selecionado`);
+
+    analiseModel.vazamentoTotal(idUsina, fatorM3, periodo).then(function (resultado) {
         if (resultado.length > 0) {
             res.status(200).json(resultado);
         } else {

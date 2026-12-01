@@ -1,29 +1,20 @@
 var database = require("../database/config");
 
-function buscarUltimasMedidas(idUsina, limite_linhas) {
+function vazamentoTotal(idUsina, fatorM3, periodo) {
 
     var instrucaoSql = `SELECT 
-                        s.id AS sensorId,
-                        s.localInstalacao AS localSensor,
-                        m.indiceGas,
-                        DATE_FORMAT(m.dtMedicao, '%H:%i:%s') AS momento_grafico,
-                        m.dtMedicao
-                    FROM medicao m
-                    JOIN sensor s ON s.id = m.fkSensor
-                    WHERE s.fkUsina = ${ idUsina }
-                        AND(
-                            SELECT COUNT(*)
-                            FROM medicao m2
-                            WHERE m2.fkSensor = m.fkSensor
-                            AND m2.dtMedicao > m.dtMedicao
-                        ) < ${ limite_linhas }
-                    ORDER BY s.id`;
+                            ROUND(SUM(v.vazamentoTotal) / ${fatorM3}, 2) AS totalVazamento
+                            FROM vazamento v
+                        JOIN sensor s ON v.fkSensor = s.id
+                        WHERE dataInicio >= ${periodo}
+                            AND dataInicio <= NOW()
+                            AND s.fkUsina = ${ Number(idUsina) };`;
 
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);
 }
 
-function buscarMedidasEmTempoReal(idUsina) {
+function qtdTotalVazamento(idUsina) {
 
     var instrucaoSql = `SELECT
                             s.id AS sensorId,
@@ -33,13 +24,13 @@ function buscarMedidasEmTempoReal(idUsina) {
                              m.dtMedicao
                         FROM sensor s
                         JOIN medicao m ON m.fkSensor = s.id
-                        WHERE s.fkUsina = ${ idUsina }
+                        WHERE s.fkUsina = ${idUsina}
                             AND m.dtMedicao = (
                                 SELECT MAX(m2.dtMedicao)
                                 FROM medicao m2
                                 WHERE m2.fkSensor = s.id)
                         ORDER BY s.id`;
-                            
+
 
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);
@@ -51,7 +42,7 @@ function listarHistorico(idUsina) {
                     FROM vwHistoricoVazamentos
                     WHERE idUsina = ${idUsina}
                     ORDER BY dataFim DESC;`;
-                            
+
 
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);
@@ -63,7 +54,7 @@ function exibirDadosKpi(idUsina) {
                     FROM vwVazamentosKpi
                     WHERE idUsina = ${idUsina}
                     `;
-                            
+
 
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);
