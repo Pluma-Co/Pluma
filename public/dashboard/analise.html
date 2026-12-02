@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="../css/analise.css" />
 </head>
 
-<body onload="plotarUsinas(), pegarIdUsina()">
+<body onload="plotarUsinas(), atualizarTela(), obterDadosMes()">
 
   <div id="sidebar">
     <div style="height: 82vh">
@@ -77,7 +77,7 @@
       </div>
       <div id="header_usina">
         <span class="header_span">Selecione a usina:</span>
-        <select id="select_usina" onchange="atualizarTela()">
+        <select id="select_usina" onchange="atualizarTela(), obterDadosMes()">
         </select>
       </div>
       <div id="header_filtro">
@@ -92,46 +92,42 @@
     <div id="div_kpis">
       <div class="div_kpi">
         <p class="titulo_kpi">Gás perdido</p>
-        <p class="descricao_kpi">Nos últimos 30 dias</p>
-        <p id="valor_gasPerdido" class="dado_kpi">184 m³</p>
+        <p class="descricao_kpi" id="descricao_gas_perdido">Nos últimos 30 dias</p>
+        <p id="valor_gasPerdido" class="dado_kpi">0 m³</p>
         <p class="descricao_kpi">
-          <span id="percente_gasPerdido" style="color: green; font-weight: bolder">-8%</span>
-          do período anterior
+
         </p>
       </div>
       <div class="div_kpi">
         <p class="titulo_kpi">Vazamentos Totais</p>
-        <p class="descricao_kpi">Nos últimos 30 dias</p>
+        <p class="descricao_kpi" id="descricao_vazamento_total">Nos últimos 30 dias</p>
         <p id="valor_vazamentosTotais" class="dado_kpi">27</p>
         <p class="descricao_kpi">
-          <span id="percente_vazamentosTotais" style="color: red; font-weight: bolder">+5%</span>
-          do período anterior
+
         </p>
       </div>
       <div class="div_kpi">
         <p class="titulo_kpi">Maior tempo de Vazamento</p>
-        <p class="descricao_kpi">Nos últimos 30 dias</p>
+        <p class="descricao_kpi" id="descricao_maior_tempo">Nos últimos 30 dias</p>
         <p id="valor_tempoVazamento" class="dado_kpi">12h</p>
         <p class="descricao_kpi">
-          <span id="percente_tempoVazamento" style="color: red; font-weight: bolder">5%</span>
-          acima do esperado
+
         </p>
       </div>
       <div class="div_kpi">
         <p class="titulo_kpi">Tempo Médio de Reparo</p>
-        <p class="descricao_kpi">Nos últimos 30 dias</p>
+        <p class="descricao_kpi" id="descricao_tempo_reparo">Nos últimos 30 dias</p>
         <p id="valor_mediaReparo" class="dado_kpi">6h</p>
         <p class="descricao_kpi">
-          <span id="percente_mediaReparo" style="color: red; font-weight: bolder">10%</span>
-          acima do esperado
+
         </p>
       </div>
     </div>
     <div id="div_dashboard">
-      <div class="dashboard_grafico">
+      <div class="dashboard_grafico" id="dash_grafico_mes">
         <canvas id="grafico_vazamentoMensal"></canvas>
       </div>
-      <div class="dashboard_grafico">
+      <div class="dashboard_grafico" id="dash_grafico_local">
         <canvas id="grafico_local"></canvas>
       </div>
     </div>
@@ -176,7 +172,7 @@
         }
       }
 
-      atualizarTela();
+
     }
 
 
@@ -301,98 +297,105 @@
       },
     });
 
-    new Chart(grafico_vazamentoMensal, {
-      type: "bar",
-      data: {
-        labels: [
-          "Jan",
-          "Fev",
-          "Mar",
-          "Abr",
-          "Mai",
-          "Jun",
-          "Jul",
-          "Ago",
-          "Set",
-          "Out",
-          "Nov",
-          "Dez",
-        ],
-        datasets: [
-          {
-            label: "m³",
-            data: [15, 35, 45, 180, 45, 30, 30, 78, 200, 184, 0, 0],
-            borderWidth: 3,
-            backgroundColor: "#164636",
-            borderColor: "#164636",
-            borderRadius: {
-              topLeft: 15,
-              topRight: 15,
-              bottomLeft: 0,
-              bottomRight: 0,
+    function plotarGraficoMes(vazamentoPorMes) {
+
+      new Chart(document.getElementById("grafico_vazamentoMensal"), {
+        type: "bar",
+        data: {
+          labels: [
+            "Jan",
+            "Fev",
+            "Mar",
+            "Abr",
+            "Mai",
+            "Jun",
+            "Jul",
+            "Ago",
+            "Set",
+            "Out",
+            "Nov",
+            "Dez",
+          ],
+          datasets: [
+            {
+              label: "m³",
+              data: vazamentoPorMes,
+              borderWidth: 3,
+              backgroundColor: "#164636",
+              borderColor: "#164636",
+              borderRadius: {
+                topLeft: 15,
+                topRight: 15,
+                bottomLeft: 0,
+                bottomRight: 0,
+              },
             },
-          },
-        ],
-      },
-      options: {
-        plugins: {
-          annotation: {
-            annotations: {
-              meta: {
-                type: "line",
-                yMin: 60,
-                yMax: 60,
-                borderColor: "red",
-                borderWidth: 1,
+          ],
+        },
+        options: {
+          plugins: {
+            annotation: {
+              annotations: {
+                meta: {
+                  type: "line",
+                  yMin: 60,
+                  yMax: 60,
+                  borderColor: "red",
+                  borderWidth: 1,
+                },
+              },
+            },
+            title: {
+              display: true,
+              text: "Vazamento por Mês (m³)",
+              color: "#164636",
+              font: {
+                size: 18,
+                weight: "bold",
+              },
+              padding: {
+                top: 10,
+                bottom: 5,
+              },
+            },
+            subtitle: {
+              display: true,
+              text: "Ano Atual (2026)",
+              color: "#164636",
+              font: {
+                size: 14,
+                weight: "normal",
+              },
+              padding: {
+                bottom: 5,
               },
             },
           },
-          title: {
-            display: true,
-            text: "Vazamento por Mês (m³)",
-            color: "#164636",
-            font: {
-              size: 18,
-              weight: "bold",
-            },
-            padding: {
-              top: 10,
-              bottom: 5,
-            },
-          },
-          subtitle: {
-            display: true,
-            text: "Ano Atual (2026)",
-            color: "#164636",
-            font: {
-              size: 14,
-              weight: "normal",
-            },
-            padding: {
-              bottom: 5,
+          scales: {
+            y: {
+              beginAtZero: true,
+              title: {
+                display: true,
+                text: "Vazamento (m³)",
+              },
             },
           },
         },
-        scales: {
-          y: {
-            beginAtZero: true,
-            title: {
-              display: true,
-              text: "Vazamento (m³)",
-            },
-          },
-        },
-      },
-    });
+      });
 
-    new Chart(grafico_local, {
+    }
+
+
+
+    function plotarGraficoVazamentos(listaVazamentos){
+      new Chart(document.getElementById("grafico_local"), {
       type: "bar",
       data: {
-        labels: ["Armazenamento", "Purificador", "Compressor"],
+        labels: listaVazamentos.label,
         datasets: [
           {
             label: "m³",
-            data: [120, 53, 11],
+            data: listaVazamentos.data,
             borderWidth: 3,
             backgroundColor: "#164636",
             borderColor: "#164636",
@@ -456,6 +459,161 @@
         },
       },
     });
+    }
+
+
+    function atualizarTela() {
+      let idUsina = select_usina.value;
+
+      if (periodo == 1) {
+        descricao_gas_perdido.innerHTML = 'Hoje';
+        descricao_vazamento_total.innerHTML = 'Hoje';
+        descricao_maior_tempo.innerHTML = 'Hoje';
+        descricao_tempo_reparo.innerHTML = 'Hoje';
+      } else {
+        descricao_gas_perdido.innerHTML = 'Nos últimos 30 dias';
+        descricao_vazamento_total.innerHTML = 'Nos últimos 30 dias';
+        descricao_maior_tempo.innerHTML = 'Nos últimos 30 dias';
+        descricao_tempo_reparo.innerHTML = 'Nos últimos 30 dias';
+      }
+
+      // Total de gás perdido
+      fetch(`/analises/gasPerdido/${idUsina}/${periodo}`, { cache: 'no-store' }).then(function (response) {
+        if (response.ok) {
+          response.json().then(function (resposta) {
+            console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
+
+            valor_gasPerdido.innerHTML = `${resposta[0].totalVazamento} m³`
+          });
+        } else {
+          console.error('Nenhum dado encontrado ou erro na API');
+        }
+
+      })
+        .catch(function (error) {
+          console.error(`Erro na obtenção dos dados p/ gráfico: ${error.message}`);
+        });
+
+
+      // valor_vazamentosTotais
+
+      // quantidade de vazamentos
+      fetch(`/analises/qtdTotalVazamento/${idUsina}/${periodo}`, { cache: 'no-store' }).then(function (response) {
+        if (response.ok) {
+          response.json().then(function (resposta) {
+            console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
+
+            valor_vazamentosTotais.innerHTML = `${resposta[0].qtdVazamentos}`
+          });
+        } else {
+          console.error('Nenhum dado encontrado ou erro na API');
+        }
+
+      })
+        .catch(function (error) {
+          console.error(`Erro na obtenção dos dados p/ gráfico: ${error.message}`);
+        });
+
+
+      // maior vazamento no periodo
+      fetch(`/analises/maiorVazamento/${idUsina}/${periodo}`, { cache: 'no-store' }).then(function (response) {
+        if (response.ok) {
+          response.json().then(function (resposta) {
+            console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
+
+            valor_tempoVazamento.innerHTML = `${resposta[0].maiorTempoVazamento}h`
+          });
+        } else {
+          console.error('Nenhum dado encontrado ou erro na API');
+        }
+
+      })
+        .catch(function (error) {
+          console.error(`Erro na obtenção dos dados p/ gráfico: ${error.message}`);
+        });
+
+
+      // tempo médio de reparo
+      fetch(`/analises/medioReparo/${idUsina}/${periodo}`, { cache: 'no-store' }).then(function (response) {
+        if (response.ok) {
+          response.json().then(function (resposta) {
+            console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
+
+            valor_mediaReparo.innerHTML = `${resposta[0].medioReparo}h`
+          });
+        } else {
+          console.error('Nenhum dado encontrado ou erro na API');
+        }
+
+      })
+        .catch(function (error) {
+          console.error(`Erro na obtenção dos dados p/ gráfico: ${error.message}`);
+        });
+
+        // tempo médio de reparo
+      fetch(`/analises/vazamentoLocal/${idUsina}/${periodo}`, { cache: 'no-store' }).then(function (response) {
+        if (response.ok) {
+          response.json().then(function (resposta) {
+            console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
+
+            let vazamentosLocal = resposta;
+
+            let tamanhoLista = vazamentosLocal.length;
+            let vazamentosBarra = {
+              label : [],
+              data : []
+            }
+            for(let i = 0; i < tamanhoLista; i ++){
+              vazamentosBarra.label.push(vazamentosLocal[i].localInstalacao);
+              vazamentosBarra.data.push(vazamentosLocal[i].total);
+            }
+
+            dash_grafico_local.innerHTML = '<canvas id="grafico_local"></canvas>';
+            plotarGraficoVazamentos(vazamentosBarra);
+          });
+        } else {
+          console.error('Nenhum dado encontrado ou erro na API');
+        }
+
+      })
+        .catch(function (error) {
+          console.error(`Erro na obtenção dos dados p/ gráfico: ${error.message}`);
+        });
+
+
+    }
+
+
+    // responsavel por pegar o vazamento total de cada mes
+    function obterDadosMes() {
+      let idUsina = select_usina.value;
+
+      // busca dados do grafico de vazamento por mês
+      fetch(`/analises/graficoMes/${idUsina}`, { cache: 'no-store' }).then(function (response) {
+        if (response.ok) {
+          response.json().then(function (resposta) {
+            console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
+
+            dash_grafico_mes.innerHTML = '<canvas id="grafico_vazamentoMensal"></canvas>'; // destroi grafico para exibir caso mude o filtro
+            let listaVazamentos = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+
+            let tamanhoLista = resposta.length;
+            for (let i = 0; i < tamanhoLista; i++) {
+              let leituraMes = resposta[i]; // puxa a leitura do registro de acordo com o indice
+              listaVazamentos[leituraMes.mes - 1] = leituraMes.total
+            }
+
+            plotarGraficoMes(listaVazamentos);
+          });
+        } else {
+          console.error('Nenhum dado encontrado ou erro na API');
+        }
+
+      })
+        .catch(function (error) {
+          console.error(`Erro na obtenção dos dados p/ gráfico: ${error.message}`);
+        });
+    }
   </script>
 </body>
 

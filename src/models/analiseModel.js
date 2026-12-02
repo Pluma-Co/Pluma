@@ -8,29 +8,82 @@ function vazamentoTotal(idUsina, fatorM3, periodo) {
                         JOIN sensor s ON v.fkSensor = s.id
                         WHERE dataInicio >= ${periodo}
                             AND dataInicio <= NOW()
-                            AND s.fkUsina = ${ Number(idUsina) };`;
+                            AND s.fkUsina = ${idUsina};`;
 
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);
 }
 
-function qtdTotalVazamento(idUsina) {
+function qtdTotalVazamento(idUsina, periodo) {
+
+    var instrucaoSql = `SELECT COUNT(*) qtdVazamentos
+                        FROM vazamento v
+                        JOIN sensor s ON s.id = v.fkSensor
+                        WHERE dataInicio >= ${periodo}
+                        AND dataInicio <= NOW()
+                        AND s.fkUsina = ${idUsina};`;
+
+
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    return database.executar(instrucaoSql);
+}
+
+function maiorVazamento(idUsina, periodo) {
+
+    var instrucaoSql = `SELECT MAX(TIMESTAMPDIFF(HOUR, dataInicio, dataFim)) maiorTempoVazamento
+                        FROM vazamento v
+                        JOIN sensor s ON s.id = v.fkSensor
+                        WHERE dataInicio >= ${periodo}
+                        AND dataInicio <= NOW()
+                        AND s.fkUsina = ${idUsina};`;
+
+
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    return database.executar(instrucaoSql);
+}
+
+function graficoMes(idUsina, fatorM3) {
+
+    var instrucaoSql = `SELECT MONTH(vazamento.dataInicio) mes, SUM(vazamento.vazamentoTotal) / ${fatorM3} total
+                        FROM vazamento
+                        JOIN sensor ON vazamento.fkSensor = sensor.id
+                        WHERE YEAR(vazamento.dataInicio) = YEAR(NOW())
+                        AND sensor.fkUsina = ${idUsina}
+                        GROUP BY MONTH(vazamento.dataInicio)
+                        ORDER BY mes;`;
+
+
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    return database.executar(instrucaoSql);
+}
+
+function medioReparo(idUsina, periodo) {
+
+    var instrucaoSql = `SELECT TRUNCATE(AVG(TIMESTAMPDIFF(HOUR, dataInicio, dataFim)), 0) medioReparo
+                        FROM vazamento v
+                        JOIN sensor s ON s.id = v.fkSensor
+                        WHERE dataInicio >= ${periodo}
+                        AND dataInicio <= NOW()
+                        AND s.fkUsina = ${idUsina};`;
+
+
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    return database.executar(instrucaoSql);
+}
+
+function vazamentoLocal(idUsina, fatorM3, periodo) {
 
     var instrucaoSql = `SELECT
-                            s.id AS sensorId,
-                            s.localInstalacao AS localSensor,
-                            m.indiceGas,
-                            DATE_FORMAT(m.dtMedicao, '%H:%i:%s') AS momento_grafico,
-                             m.dtMedicao
-                        FROM sensor s
-                        JOIN medicao m ON m.fkSensor = s.id
-                        WHERE s.fkUsina = ${idUsina}
-                            AND m.dtMedicao = (
-                                SELECT MAX(m2.dtMedicao)
-                                FROM medicao m2
-                                WHERE m2.fkSensor = s.id)
-                        ORDER BY s.id`;
-
+                sensor.localInstalacao localInstalacao,
+                sensor.fkUsina,
+                SUM(vazamento.vazamentoTotal) / ${fatorM3} total
+                FROM vazamento
+                JOIN sensor ON vazamento.fkSensor = sensor.id
+                WHERE vazamento.dataInicio >= ${periodo}
+                AND vazamento.dataInicio < NOW()
+                AND sensor.fkUsina = ${idUsina}
+                GROUP BY sensor.localInstalacao, sensor.fkUsina
+                ORDER BY Total DESC;`;
 
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);
@@ -61,8 +114,12 @@ function exibirDadosKpi(idUsina) {
 }
 
 module.exports = {
-    buscarUltimasMedidas,
-    buscarMedidasEmTempoReal,
+    vazamentoTotal,
+    qtdTotalVazamento,
     listarHistorico,
+    maiorVazamento,
+    medioReparo,
+    graficoMes,
+    vazamentoLocal,
     exibirDadosKpi
 }

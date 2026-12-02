@@ -7,8 +7,26 @@ router.get("/gasPerdido/:idUsina/:periodo", function (req, res) {
     analisesController.vazamentoTotal(req, res);
 });
 
-router.get("/tempo-real/:idUsina", function (req, res) {
-    analisesController.buscarMedidasEmTempoReal(req, res);
+router.get("/qtdTotalVazamento/:idUsina/:periodo", function (req, res) {
+    analisesController.qtdTotalVazamento(req, res);
+});
+
+
+router.get("/medioReparo/:idUsina/:periodo", function (req, res) {
+    analisesController.medioReparo(req, res);
+});
+
+router.get("/maiorVazamento/:idUsina/:periodo", function (req, res) {
+    analisesController.maiorVazamento(req, res);
+});
+
+
+router.get("/graficoMes/:idUsina", function (req, res) {
+    analisesController.graficoMes(req, res);
+});
+
+router.get("/vazamentoLocal/:idUsina/:periodo", function (req, res) {
+    analisesController.vazamentoLocal(req, res);
 });
 
 

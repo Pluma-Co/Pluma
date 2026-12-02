@@ -19,7 +19,7 @@ var usuarioRouter = require("./src/routes/usuarios");
 var empresasRouter = require("./src/routes/empresas");
 var usinasRouter = require("./src/routes/usinas");
 var medidasRouter = require("./src/routes/medidas");
-// var analisesRouter = require("./src/routes/analises");
+var analisesRouter = require("./src/routes/analises");
 // var vazamentosRouter = require("./src/routes/vazamentos");
 
 app.use(express.json());
@@ -32,7 +32,7 @@ app.use("/usuarios", usuarioRouter);
 app.use("/empresas", empresasRouter);
 app.use("/usinas", usinasRouter);
 app.use("/medidas", medidasRouter);
-// app.use("/analises", analisesRouter);
+app.use("/analises", analisesRouter);
 // app.use("/vazamentos", vazamentosRouter);
 
 app.listen(PORTA_APP, function () {
