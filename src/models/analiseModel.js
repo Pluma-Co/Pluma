@@ -44,13 +44,13 @@ function maiorVazamento(idUsina, periodo) {
 
 function graficoMes(idUsina, fatorM3) {
 
-    var instrucaoSql = `SELECT MONTH(vazamento.dataInicio) mes, SUM(vazamento.vazamentoTotal) / ${fatorM3} total
-                        FROM vazamento
-                        JOIN sensor ON vazamento.fkSensor = sensor.id
-                        WHERE YEAR(vazamento.dataInicio) = YEAR(NOW())
-                        AND sensor.fkUsina = ${idUsina}
-                        GROUP BY MONTH(vazamento.dataInicio)
-                        ORDER BY mes;`;
+        var instrucaoSql = `SELECT MONTH(vazamento.dataInicio) mes, SUM(vazamento.vazamentoTotal) / ${fatorM3} total
+                            FROM vazamento
+                            JOIN sensor ON vazamento.fkSensor = sensor.id
+                            WHERE YEAR(vazamento.dataInicio) = YEAR(NOW())
+                            AND sensor.fkUsina = ${idUsina}
+                            GROUP BY MONTH(vazamento.dataInicio)
+                            ORDER BY mes;`;
 
 
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
