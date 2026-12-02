@@ -74,14 +74,17 @@
         <header>
             <div id="header_usuario">
                 <p class="header_usuario">
-                    Olá, <span id="b_usuario">João</span>!
+                    Olá, <span id="b_usuario"></span>!
                 </p>
             </div>
             <div id="header_usina">
                 <span class="header_span">Selecione a usina:</span>
                 <select id="select_usina" onchange="pegarIdUsina()">
                     <!-- função plotarUsinas insere opções automaticamente  -->
-
+                </select>
+                <span class="header_span">Selecione o local:</span>
+                <select id="select_locais" onchange="pegarLocal()">
+                    <!-- função plotarSensor insere opções automaticamente  -->
                 </select>
             </div>
         </header>
@@ -120,6 +123,8 @@
 <script>
     b_usuario.innerHTML = sessionStorage.NOME_USUARIO;
 
+    let historicoCompleto = [];
+
     // plota as usinas que possui relacao com o usuario
     function plotarUsinas() {
         let usinas = JSON.parse(sessionStorage.USINAS);
@@ -134,50 +139,69 @@
         }
     }
 
+    function plotarLocal(locais) {
+        select_locais.innerHTML = `<option value="todos" selected>Todos</option>`
+
+        for (let i = 0; i < locais.length; i++) {
+            select_locais.innerHTML += `<option value="${locais[i]}">${locais[i]}</option>`
+        }
+    }
+
     // realiza primeira consulta com base na usina selecionada no select
     function pegarIdUsina() {
         let idUsina = select_usina.value;
         listarHistorico(idUsina)
     }
 
-    function listarHistorico(idUsina) {
+    function pegarLocal() {
+        const localSelecionado = select_locais.value;
 
-        // Limpa a tabela antes de buscar novos dados
-        document.getElementById("corpoHistorico").innerHTML = "";
+        if (localSelecionado === "todos") {
+            exibirHistorico(historicoCompleto);
+            document.getElementById("msgVazio").hidden = historicoCompleto.length > 0;
+            return;
+        }
 
-        // Esconde a mensagem de tabela vazia
-        document.getElementById("msgVazio").hidden = true;
-
-        fetch(`/medidas/listarHistorico/${idUsina}`)
-            .then(function (resposta) {
-
-                if (resposta.status == 204) {
-                    document.getElementById("msgVazio").hidden = false;
-                    return;
-                }
-
-                if (!resposta.ok) {
-                    throw "Houve um erro na API! Código: " + resposta.status;
-                }
-
-                return resposta.json();
-
-            })
-            .then(function (lista) {
-
-                if (lista) {
-                    if (lista.length == 0) {
-                        document.getElementById("msgVazio").hidden = false;
-                    } else {
-                        exibirHistorico(lista);
-                    }
-                }
-
-            })
-            .catch(function (erro) {
-                console.error(erro);
-            });
+        const listaFiltrada = historicoCompleto.filter(registro => registro.local === localSelecionado);
+        exibirHistorico(listaFiltrada);
+        document.getElementById("msgVazio").hidden = listaFiltrada.length > 0;
     }
+
+function listarHistorico(idUsina) {
+    document.getElementById("corpoHistorico").innerHTML = "";
+    document.getElementById("msgVazio").hidden = true;
+
+    fetch(`/medidas/listarHistorico/${idUsina}`)
+        .then(function (resposta) {
+            if (resposta.status == 204) {
+                historicoCompleto = [];
+                plotarLocal([]);
+                exibirHistorico([]);
+                document.getElementById("msgVazio").hidden = false;
+                return null;
+            }
+
+            if (!resposta.ok) {
+                throw "Houve um erro na API! Código: " + resposta.status;
+            }
+
+            return resposta.json();
+        })
+        .then(function (lista) {
+            if (!lista) return;
+
+            historicoCompleto = lista;
+
+            const locaisUnicos = [...new Set(lista.map(item => item.local))];
+            plotarLocal(locaisUnicos);
+
+            exibirHistorico(historicoCompleto);
+            document.getElementById("msgVazio").hidden = historicoCompleto.length > 0;
+        })
+        .catch(function (erro) {
+            console.error(erro);
+        });
+}
 
     // Monta a tabela. Para testar sem a API, chame no console do navegador:
 
@@ -199,7 +223,7 @@
                     <td>${registro.data}</td>
                 </tr>
             `;
-            qtdRegistros --;
+            qtdRegistros--;
         }
 
         document.getElementById("corpoHistorico").innerHTML = linhas;
