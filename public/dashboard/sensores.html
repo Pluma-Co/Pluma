@@ -107,7 +107,6 @@
                         <div class="sensores-grid" id="sensores_grid">
 
 
-
                         </div>
                     </section>
 
@@ -194,10 +193,10 @@
                                     msg += `
                                 <article class="sensores-sensor-card">
                                     <div class="sensores-sensor-header">
-                                        <h3>Sensor ${sensorAtual.id}</h3>
+                                        <h3>Sensor ${sensorAtual.numeroSerie}</h3>
                                         <span class="sensores-status sensores-status--inativo">Inativo</span>
                                     </div>
-                                    <p class="sensores-sensor-local">Local: ${sensorAtual.id}</p>
+                                    <p class="sensores-sensor-local">Local: ${sensorAtual.localInstalacao}</p>
                                 </article>
                                 
                                 `;
@@ -211,8 +210,6 @@
                             sensores_grid.innerHTML = msg;
 
                         });
-
-
 
                     }
 
