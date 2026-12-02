@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DashBoard - Pluma</title>
+
+    <link rel="icon" type="image/png" href="../assets/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet" />
+
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link rel="stylesheet" href="../css/sensores.css" />
+</head>
+
+<body class="sensores-page" onload="inicializarSensores()">
+    <div id="sidebar">
+        <div style="height: 82vh">
+            <img id="sidebar_logo" src="../assets/logo_branca.png" alt="" />
+            <ul>
+                <a href="./dashboard.html">
+                    <li class="li_icons">
+                        <img src="../assets/icons/dashboard_colorido.svg"
+                            class="sidebar_icons sensores-icon-nao-selecionado" />
+                        <p class="sidebar_paginas">Dashboard</p>
+                    </li>
+                </a>
+                <a href="./historico.html">
+                    <li class="li_icons">
+                        <img src="../assets/icons/historico.svg" class="sidebar_icons" />
+                        <p class="sidebar_paginas">Histórico</p>
+                    </li>
+                </a>
+                <a href="./sensores.html">
+                    <li class="li_icons sensores-item-selecionado" style="background-color: #ffffff; color: #051f20">
+                        <img src="../assets/icons/locais.svg" class="sidebar_icons" />
+                        <p class="sidebar_paginas">Sensores</p>
+                    </li>
+                </a>
+            </ul>
+        </div>
+        <div id="sidebar_logout">
+            <ul>
+                <a href="">
+                    <li class="li_icons">
+                        <img src="../assets/icons/configuracoes.svg" class="sidebar_icons" />
+                        <p class="sidebar_paginas">Configurações</p>
+                    </li>
+                </a>
+                <a href="../index.html">
+                    <li class="li_icons">
+                        <img src="../assets/icons/logout.svg" class="sidebar_icons" />
+                        <p class="sidebar_paginas">Sair</p>
+                    </li>
+                </a>
+            </ul>
+        </div>
+    </div>
+
+    <main>
+        <header>
+            <div id="header_usuario">
+                <p class="header_usuario">Olá, <span id="b_usuario">Usuário</span>!</p>
+            </div>
+            <div id="header_usina">
+                <span class="header_span">Selecione a usina:</span>
+                <select id="select_usina" onchange="buscarSensores()">
+                </select>
+            </div>
+        </header>
+
+        <section class="sensores-layout">
+            <div class="sensores-card-principal">
+                <h1 class="sensores-titulo">Sensores</h1>
+                <p class="sensores-subtitulo">Sensores instalados na usina e onde estão</p>
+                <p class="sensores-demo" id="mensagem_sensores"></p>
+
+                <div class="sensores-kpis">
+
+                    <article class="sensores-kpi-card">
+                        <p class="sensores-kpi-label">Total</p>
+                        <p id="kpi_total" class="sensores-kpi-value">—</p>
+                    </article>
+
+                    <article class="sensores-kpi-card">
+                        <p class="sensores-kpi-label">Ativos</p>
+                        <p id="kpi_ativos" class="sensores-kpi-value sensores-kpi-value--ativo">—</p>
+                    </article>
+
+                    <article class="sensores-kpi-card">
+                        <p class="sensores-kpi-label">Inativos</p>
+                        <p id="kpi_inativos" class="sensores-kpi-value sensores-kpi-value--inativo">—</p>
+                    </article>
+
+                </div>
+                <div id="lista_sensores">
+
+
+                <section class="sensores-grupo">
+                    <h2 class="sensores-grupo-titulo">
+                        Todos os sensores:
+                    </h2>
+                    <div class="sensores-grid" id="sensores_grid">
+                        
+
+
+                    </div>
+                </section>
+
+                    
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="../js/sessao.js"></script>
+
+    <script>
+        function inicializarSensores() {
+
+            plotarUsinas();
+            buscarSensores();
+        }
+
+        function plotarUsinas() {
+
+            var usinas = JSON.parse(sessionStorage.USINAS || "[]");
+
+            var select = document.getElementById("select_usina");
+
+            select.innerHTML = "";
+
+            for (var i = 0; i < usinas.length; i++) {
+
+                var opcao = document.createElement("option");
+
+                opcao.value = usinas[i].id;
+                opcao.textContent = usinas[i].nome;
+
+                select.appendChild(opcao);
+            }
+        }
+
+
+        function buscarSensores() {
+
+            var idUsina = document.getElementById("select_usina").value;
+
+            if (idUsina == "") {
+                console.log("Nenhuma usina selecionada");
+                return;
+            }
+
+            fetch(`/sensores/listar/${idUsina}`, {
+                method: "GET"
+            })
+                .then(function (resposta) {
+
+                    if (resposta.ok) {
+                    
+                        resposta.json().then(function (resposta) {
+                        console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
+                        
+
+                        let listaSensores = resposta;
+                        let qtdItens = listaSensores.length;
+
+                        let msg = '';
+                        for(let i = 0; i < qtdItens; i++){
+                            let sensorAtual =listaSensores[i]
+                            let statusSensor = sensorAtual.ativo;
+                            if(statusSensor == 1){
+                                
+                                msg += `
+                                <article class="sensores-sensor-card">
+                                    <div class="sensores-sensor-header">
+                                        <h3>Sensor ${sensorAtual.numeroSerie}</h3>
+                                        <span class="sensores-status sensores-status--ativo">Ativo</span>
+                                    </div>
+                                    <p class="sensores-sensor-local">Local: ${sensorAtual.localInstalacao}</p>
+                                </article>
+                                
+                                `;
+
+
+                            }else{
+                                msg += `
+                                <article class="sensores-sensor-card">
+                                    <div class="sensores-sensor-header">
+                                        <h3>Sensor ${sensorAtual.id}</h3>
+                                        <span class="sensores-status sensores-status--inativo">Inativo</span>
+                                    </div>
+                                    <p class="sensores-sensor-local">Local: ${sensorAtual.id}</p>
+                                </article>
+                                
+                                `;
+                            }
+
+                        }
+
+                        sensores_grid.innerHTML = msg;
+                    });
+                        
+
+                    
+                    }
+
+                    throw new Error("Erro ao buscar sensores");
+
+                })
+                .then(function (sensores) {
+
+                    console.log(sensores);
+
+                })
+                .catch(function (erro) {
+
+                    console.log(erro);
+
+                });
+        }
+
+
+    </script>
+</body>
+
+</html>

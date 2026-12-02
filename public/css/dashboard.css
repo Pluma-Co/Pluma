@@ -300,3 +300,70 @@ header {
 #circulo_leve {
     background-color: #346B09;
 }
+
+/* ---------- Histórico de vazamentos ---------- */
+.tbHistorico {
+    margin: 2vh 2vw;
+    padding: 0 25px 20px;
+    height: calc(88vh);
+    overflow-y: auto;
+    border: 1px solid #00000030;
+    border-radius: 10px;
+    box-shadow: 0px 4px 4px #00000030;
+}
+
+.tituloHistorico {
+    margin-top: 20px;
+    font-size: 22px;
+    color: #164636;
+}
+
+.subtituloHistorico {
+    margin-bottom: 15px;
+    font-size: 14px;
+    color: #739086;
+}
+
+.tabelaHistorico {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.tabelaHistorico th {
+    position: sticky;
+    top: 0;
+    padding: 12px;
+    text-align: left;
+    font-weight: 500;
+    color: #ffffff;
+    background-color: #164636;
+}
+
+.tabelaHistorico td {
+    padding: 12px;
+    color: #164636;
+    border-bottom: 1px solid #00000015;
+}
+
+.tabelaHistorico .posicao {
+    width: 50px;
+    text-align: center;
+}
+
+td.posicao {
+    color: #739086;
+}
+
+.tabelaHistorico tbody tr:nth-child(even) td {
+    background-color: #f3f7f5;
+}
+
+.tabelaHistorico tbody tr:hover td {
+    background-color: #e1ebe7;
+}
+
+#msgVazio {
+    padding: 30px 0;
+    text-align: center;
+}

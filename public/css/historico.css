@@ -1,0 +1,113 @@
+.historico-page .historico-layout {
+    margin: 2vh 2vw;
+    height: calc(88vh);
+}
+
+.historico-page .historico-card-principal {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px;
+    border: 1px solid #00000030;
+    border-radius: 10px;
+    box-shadow: 0px 4px 4px #00000030;
+    background-color: #ffffff;
+}
+
+.historico-page .historico-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.historico-page .historico-titulo {
+    font-size: 30px;
+    color: #164636;
+}
+
+.historico-page .historico-filtros {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.historico-page .historico-filtros select {
+    border-radius: 999px;
+    border: 1px solid #00000030;
+    box-shadow: 0px 4px 4px #00000020;
+    padding: 8px 14px;
+    min-width: 130px;
+    color: #164636;
+    font-weight: 500;
+    background-color: #ffffff;
+}
+
+.historico-page .historico-container-tabela {
+    flex: 1;
+    overflow: auto;
+    border: 1px solid #00000020;
+    border-radius: 10px;
+    box-shadow: 0px 4px 4px #00000020;
+}
+
+.historico-page table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+}
+
+.historico-page thead {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: #f5faf8;
+}
+
+.historico-page th,
+.historico-page td {
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 1px solid #00000015;
+}
+
+.historico-page th {
+    color: #164636;
+    font-size: 14px;
+}
+
+.historico-page td {
+    color: #45675d;
+    font-size: 13px;
+}
+
+.historico-page tbody tr:hover {
+    background-color: #f4faf6;
+}
+
+.historico-page #selecionar_todos {
+    width: 16px;
+    height: 16px;
+    accent-color: #164636;
+}
+
+.historico-page .historico-icon-nao-selecionado {
+    filter: brightness(0) invert(1);
+}
+
+.historico-page .historico-item-selecionado .sidebar_icons {
+    filter: brightness(0) saturate(100%);
+}
+
+@media (max-width: 900px) {
+    .historico-page .historico-card-principal {
+        padding: 16px;
+    }
+
+    .historico-page .historico-titulo {
+        font-size: 24px;
+    }
+}
