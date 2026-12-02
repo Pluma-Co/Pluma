@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>DashBoard - Pluma</title>
+    <title>DashABoard - Pluma</title>
 
     <link rel="icon" type="image/png" href="../assets/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -48,13 +48,19 @@
         </div>
         <div id="sidebar_logout">
             <ul>
+                <a href="https://plumacentraldeservicos.atlassian.net/jira/software/form/4311ff9e-abfa-4e67-b2c0-d3bc75f378fe">
+                    <li class="li_icons">
+                        <img src="../assets/icons/centralservico.svg" class="sidebar_icons" />
+                        <p class="sidebar_paginas">Suporte</p>  
+                    </li>
+                </a>
                 <a href="">
                     <li class="li_icons">
                         <img src="../assets/icons/configuracoes.svg" class="sidebar_icons" />
                         <p class="sidebar_paginas">Configurações</p>
                     </li>
                 </a>
-                <a href="index.html">
+                <a href="../index.html">
                     <li class="li_icons">
                         <img src="../assets/icons/logout.svg" class="sidebar_icons" />
                         <p class="sidebar_paginas">Sair</p>
@@ -67,7 +73,7 @@
         <header>
             <div id="header_usuario">
                 <p class="header_usuario">
-                    Olá, <span id="b_usuario">João</span>!
+                    Olá, <span id="b_usuario"></span>!
                 </p>
             </div>
             <div id="header_usina">
@@ -86,107 +92,27 @@
             </div>
             <div class="div_kpi">
                 <p class="titulo_kpi">Sensores em Alerta<br><span style="color: #FFCC00;">Moderado</span></p>
-                <p id="sensores_moderados" class="dado_kpi">1</p>
+                <p id="sensores_moderados" class="dado_kpi">0</p>
             </div>
             <div class="div_kpi">
                 <p class="titulo_kpi">Sensores em Alerta<br><span style="color: #706EE7;">Leve</span></p>
-                <p id="sensores_leves" class="dado_kpi">1</p>
+                <p id="sensores_leves" class="dado_kpi">0</p>
             </div>
             <div class="div_kpi">
                 <p class="titulo_kpi">Sensores<br>Normais</p>
-                <p id="sensores_normais" class="dado_kpi">5</p>
+                <p id="sensores_normais" class="dado_kpi">0</p>
             </div>
         </div>
         <div id="div_dashboard">
             <div class="kpi_vazamentosAtuais">
                 <p class="titulo_kpi" style="margin-top: 10px;">Locais com Vazamento</p>
                 <p style="margin-bottom: 10px;">Em tempo real</p>
-                <div class="div_status">
-                    <div class="status_cabecalho">
-                        <div class="status_alerta">
-                            <div id="circulo_critico" class="circulo_status"></div>
-                            <p class="status_subtitulo info_kpi">Armazenamento</p>
-                        </div>
-                        <span class="status_subtitulo">Vazamento Atual<br />
-                            <span id="vazamento_critico">8433 ppm</span>
-                        </span>
-                        <span class="status_subtitulo">Status<br />
-                            <span id="status_critico">Crítico</span>
-                        </span>
-                    </div>
-                </div>
-                <div class="div_status">
-                    <div class="status_cabecalho">
-                        <div class="status_alerta">
-                            <div id="circulo_moderado" class="circulo_status"></div>
-                            <p class="status_subtitulo info_kpi">Purificação</p>
-                        </div>
-                        <span class="status_subtitulo">Vazamento Atual<br />
-                            <span id="vazamento_moderado">3787 ppm</span>
-                        </span>
-                        <span class="status_subtitulo">Status<br />
-                            <span id="status_moderado">Moderado</span>
-                        </span>
-                    </div>
-                </div>
-                <div class="div_status">
-                    <div class="status_cabecalho">
-                        <div class="status_alerta">
-                            <div id="circulo_leve" class="circulo_status"></div>
-                            <p class="status_subtitulo info_kpi">Compressor</p>
-                        </div>
-                        <span class="status_subtitulo">Vazamento Atual<br />
-                            <span id="vazamento_leve">340 ppm</span>
-                        </span>
-                        <span class="status_subtitulo">Status<br />
-                            <span id="status_leve">Leve</span>
-                        </span>
-                    </div>
-                </div>
-                <div class="div_status">
-                    <div class="status_cabecalho">
-                        <div class="status_alerta">
-                            <div id="circulo_leve" class="circulo_status"></div>
-                            <p class="status_subtitulo info_kpi">Compressor</p>
-                        </div>
-                        <span class="status_subtitulo">Vazamento Atual<br />
-                            <span id="vazamento_leve">340 ppm</span>
-                        </span>
-                        <span class="status_subtitulo">Status<br />
-                            <span id="status_leve">Leve</span>
-                        </span>
-                    </div>
-                </div>
-                <div class="div_status">
-                    <div class="status_cabecalho">
-                        <div class="status_alerta">
-                            <div id="circulo_leve" class="circulo_status"></div>
-                            <p class="status_subtitulo info_kpi">Compressor</p>
-                        </div>
-                        <span class="status_subtitulo">Vazamento Atual<br />
-                            <span id="vazamento_leve">340 ppm</span>
-                        </span>
-                        <span class="status_subtitulo">Status<br />
-                            <span id="status_leve">Leve</span>
-                        </span>
-                    </div>
-                </div>
-                <div class="div_status">
-                    <div class="status_cabecalho">
-                        <div class="status_alerta">
-                            <div id="circulo_leve" class="circulo_status"></div>
-                            <p class="status_subtitulo info_kpi">Compressor</p>
-                        </div>
-                        <span class="status_subtitulo">Vazamento Atual<br />
-                            <span id="vazamento_leve">340 ppm</span>
-                        </span>
-                        <span class="status_subtitulo">Status<br />
-                            <span id="status_leve">Leve</span>
-                        </span>
-                    </div>
+                <div id="kpi_vazamentosAtuais">
+                    <p>Nenhum Vazamento</p>
+                    
                 </div>
             </div>
-            <div class="dashboard_grafico">
+            <div class="dashboard_grafico" id="dashboard_grafico">
                 <canvas id="grafico_vazamentos"></canvas>
             </div>
         </div>
@@ -201,8 +127,6 @@
     b_usuario.innerHTML = sessionStorage.NOME_USUARIO;
 
     let proximaAtualizacao;
-
-    window.onload = exibirAquariosDoUsuario();
 
     // plota as usinas que possui relacao com o usuario
     function plotarUsinas() {
@@ -219,7 +143,7 @@
     }
 
     // realiza primeira consulta com base na usina selecionada no select
-    function pegarIdUsina(){
+    function pegarIdUsina() {
         let idUsina = select_usina.value;
         primeiraConsulta(idUsina)
     }
@@ -233,13 +157,20 @@
 
         fetch(`/medidas/ultimas/${idUsina}`, { cache: 'no-store' }).then(function (response) {
             if (response.ok) {
-                response.json().then(function (resposta) {
-                    console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
-                    resposta.reverse();
-                    console.log('EXECUTANDO PLOTAR GRAFICO: ' + JSON.stringify(resposta))
-                    plotarGrafico(resposta);
-
-                });
+                if (response.statusText === "No Content") {
+                    sensores_criticos.innerHTML = `0`;
+                    sensores_moderados.innerHTML = `0`;
+                    sensores_leves.innerHTML = `0`;
+                    sensores_normais.innerHTML = `0`;
+                    kpi_vazamentosAtuais.innerHTML = `<p>Sem leituras<p>`;
+                    dashboard_grafico.innerHTML = '<p>Não possui dados para o gráfico</p>'; // destrói gráfico antigo caso ja exista
+                } else {
+                    response.json().then(function (resposta) {
+                        console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
+                        dashboard_grafico.innerHTML = '<canvas id="grafico_vazamentos"></canvas>'; // destrói gráfico antigo caso ja exista
+                        plotarGrafico(resposta, idUsina);
+                    });
+                }
             } else {
                 console.error('Nenhum dado encontrado ou erro na API');
             }
@@ -256,47 +187,40 @@
     // Esta função *plotarGrafico* usa os dados capturados na função anterior para criar o gráfico
     // Configura o gráfico (cores, tipo, etc), materializa-o na página e, 
     // A função *plotarGrafico* também invoca a função *atualizarGrafico*
-    function plotarGrafico(resposta) {
-
+    function plotarGrafico(resposta, idUsina) {
+        exibirDadosKpi(idUsina)
         console.log('iniciando plotagem do gráfico...');
-        //  123. 123.
 
-        // distinct do id
-        let resultadoIDS = [1, 2];
+        // Agrupa medicao por sensor e registra sensor
+        let sensores = [];
+        resposta.forEach(medicao => {
+            let sensorExiste = false;
 
+            for (let i = 0; i < sensores.length; i++) {
+                if (sensores[i].sensorId == medicao.sensorId) {
+                    sensorExiste = true;
+                    sensores[i].medidas.push({
+                        indiceGas: medicao.indiceGas,
+                        momento: medicao.momento_grafico
+                    });
+                    break;
+                };
+            };
 
-        let listaResultado = resposta;
+            if (!sensorExiste) {
+                sensores.push({
+                    sensorId: medicao.sensorId,
+                    localSensor: medicao.localSensor,
+                    medidas: [{
+                        indiceGas: medicao.indiceGas,
+                        momento: medicao.momento_grafico
+                    }]
+                });
+            };
+        });
 
-        let tamanhoTotal = listaResultado.length; // total de linhas do primeiro select
-
-    
-        let consultaTrada = [];
-
-        // primeiro loop, navega 
-        for (let i = 0; i < resultadoIDS.length; i++) {
-
-            let idSensorAtual = resultadoIDS[i] // pega o id vinculado a usina
-
-            consultaTrada.push({
-                id: idSensorAtual,
-                registros: []
-            })
-
-
-            for (let y = 0; y < tamanhoTotal; y++) {
-                let registroAtual = listaResultado[y];
-
-                if (registroAtual.sensorId == idSensorAtual) {
-                    // registros sao ordenados em ordem decrescente
-                    consultaTrada[i].registros.push({
-                        localSensor: registroAtual.localSensor,
-                        dtMedicao: registroAtual.dtMedicao,
-                        indiceGas: registroAtual.indiceGas
-                    })
-                }
-            }
-        }
-        console.log(consultaTrada)
+        console.log('Medidas agrupados por sensores');
+        console.log(sensores);
 
         // Criando estrutura para plotar gráfico - labels
         let labels = [];
@@ -304,25 +228,35 @@
         // Criando estrutura para plotar gráfico - dados
         let dados = {
             labels: labels,
-            datasets: [
-                {
-                    label: 'Temperatura',
-                    data: [],
-                    fill: false,
-                    borderColor: 'rgb(199, 52, 52)',
-                    tension: 0.1
-                }]
+            datasets: []
         };
 
         console.log('----------------------------------------------')
-        console.log('Estes dados foram recebidos pela funcao "obterDadosGrafico" e passados para "plotarGrafico":')
+        console.log('Estes dados foram recebidos pela funcao "primeiraConsulta" e passados para "plotarGrafico":')
         console.log(resposta)
 
         // Inserindo valores recebidos em estrutura para plotar o gráfico
-        for (i = 0; i < resposta.length; i++) {
-            var registro = resposta[i];
-            labels.push(registro.momento_grafico);
-            dados.datasets[0].data.push(registro.temperatura);
+        for (let i = 0; i < sensores.length; i++) {
+            let sensor = sensores[i];
+            let valores = [];
+            // Insere valores(horarios) das labels somente do primeiro sensor
+            if (i == 0) {
+                sensor.medidas.forEach(medida => {
+                    labels.push(medida.momento);
+                });
+            }
+            // Percorre valores de gas para cada sensor e armazena
+            sensor.medidas.forEach(medida => {
+                valores.push(Number(medida.indiceGas))
+            });
+            // Registra dataset de cada sensor
+            dados.datasets.push({
+                sensorId: sensor.sensorId,
+                label: sensor.localSensor,
+                data: valores,
+                borderWidth: 3,
+                pointRadius: 2
+            })
         }
 
         console.log('----------------------------------------------')
@@ -337,75 +271,167 @@
         const config = {
             type: 'line',
             data: dados,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins:
+                {
+                    legend: {
+                        display: true,
+                        position: "bottom",
+                        labels: {
+                            color: "#333333",
+                            padding: 20,
+                            usePointStyle: true,
+                            pointStyle: "circle"
+                        }
+                    },
+                    annotation: {
+                        annotations: {
+                            Leve: {
+                                type: "line",
+                                yMin: 501,
+                                yMax: 501,
+                                borderColor: "purple",
+                                borderWidth: 1,
+                                display: (context) => {
+                                    return context.chart.data.datasets.some((dataset) =>
+                                        dataset.data.some(
+                                            (valor) =>
+                                                typeof valor === "number" &&
+                                                Number.isFinite(valor) &&
+                                                valor >= 501,
+                                        ),
+                                    );
+                                },
+                            },
+                            Moderado: {
+                                type: "line",
+                                yMin: 2001,
+                                yMax: 2001,
+                                borderColor: "yellow",
+                                borderWidth: 1,
+                                display: (context) => {
+                                    return context.chart.data.datasets.some((dataset) =>
+                                        dataset.data.some(
+                                            (valor) =>
+                                                typeof valor === "number" &&
+                                                Number.isFinite(valor) &&
+                                                valor >= 2001,
+                                        ),
+                                    );
+                                },
+                            },
+                            Critico: {
+                                type: "line",
+                                yMin: 5001,
+                                yMax: 5001,
+                                borderColor: "red",
+                                borderWidth: 1,
+                                display: (context) => {
+                                    return context.chart.data.datasets.some((dataset) =>
+                                        dataset.data.some(
+                                            (valor) =>
+                                                typeof valor === "number" &&
+                                                Number.isFinite(valor) &&
+                                                valor >= 5001,
+                                        ),
+                                    );
+                                },
+                            },
+                        },
+                    },
+                    title: {
+                        display: true,
+                        text: "Vazamento em tempo real (ppm)",
+                        color: "#235347",
+                        font: {
+                            size: 18,
+                            weight: "bold",
+                        },
+                        padding: {
+                            top: 10,
+                            bottom: 20,
+                        },
+                    },
+                },
+
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: "Vazamento (ppm)",
+                        },
+                    },
+                },
+            },
         };
 
         // Adicionando gráfico criado em div na tela
         let myChart = new Chart(
-            document.getElementById(`myChartCanvas${idAquario}`),
+            document.getElementById(`grafico_vazamentos`),
             config
         );
 
+        atualizaKpi(dados);
 
         // chama a função para puxar apenas o ultimo registro
-        setTimeout(() => atualizarGrafico(idAquario, dados, myChart), 2000);
+        setTimeout(() => atualizarGrafico(idUsina, dados, myChart), 2000);
     }
 
-
-
-
-
-    
     // Esta função *atualizarGrafico* atualiza o gráfico que foi renderizado na página,
     // buscando a última medida inserida em tabela contendo as capturas, 
 
     //     Se quiser alterar a busca, ajuste as regras de negócio em src/controllers
     //     Para ajustar o "select", ajuste o comando sql em src/models
-    function atualizarGrafico(idAquario, dados, myChart) {
+    function atualizarGrafico(idUsina, dados, myChart) {
 
 
-
-        fetch(`/medidas/tempo-real/${idAquario}`, { cache: 'no-store' }).then(function (response) {
+        fetch(`/medidas/tempo-real/${idUsina}`, { cache: 'no-store' }).then(function (response) {
             if (response.ok) {
                 response.json().then(function (novoRegistro) {
 
-                    // obterdados(idAquario);
-                    // alertar(novoRegistro, idAquario);
-                    
-                    console.log(`Dados recebidos: ${JSON.stringify(novoRegistro)}`);
+                    console.log('Dados recebidos: ', novoRegistro);
                     console.log(`Dados atuais do gráfico:`);
                     console.log(dados);
-
-                    let avisoCaptura = document.getElementById(`avisoCaptura${idAquario}`)
-                    avisoCaptura.innerHTML = ""
-
 
                     if (novoRegistro[0].momento_grafico == dados.labels[dados.labels.length - 1]) {
                         console.log("---------------------------------------------------------------")
                         console.log("Como não há dados novos para captura, o gráfico não atualizará.")
-                        avisoCaptura.innerHTML = "<i class='fa-solid fa-triangle-exclamation'></i> Foi trazido o dado mais atual capturado pelo sensor. <br> Como não há dados novos a exibir, o gráfico não atualizará."
-                        console.log("Horário do novo dado capturado:")
-                        console.log(novoRegistro[0].momento_grafico)
                         console.log("Horário do último dado capturado:")
                         console.log(dados.labels[dados.labels.length - 1])
                         console.log("---------------------------------------------------------------")
                     } else {
+                        for (let i = 0; i < dados.datasets.length; i++) {
+                            let dataset = dados.datasets[i];
+
+                            for (let j = 0; j < novoRegistro.length; j++) {
+                                if (dataset.sensorId == novoRegistro[j].sensorId) {
+                                    dataset.data.push(Number(novoRegistro[j].indiceGas));
+                                    break;
+                                }
+                            }
+
+                            dataset.data.shift();
+                        }
                         // tirando e colocando valores no gráfico
                         dados.labels.shift(); // apagar o primeiro
                         dados.labels.push(novoRegistro[0].momento_grafico); // incluir um novo momento
 
-                        dados.datasets[0].data.shift();  // apagar o primeiro de temperatura
-                        dados.datasets[0].data.push(novoRegistro[0].temperatura); // incluir uma nova medida de temperatura
-
                         myChart.update();
+
+                        exibirDadosKpi(idUsina);
+                        atualizaKpi(dados);
                     }
 
                     // Altere aqui o valor em ms se quiser que o gráfico atualize mais rápido ou mais devagar
-                    proximaAtualizacao = setTimeout(() => atualizarGrafico(idAquario, dados, myChart), 2000);
+                    proximaAtualizacao = setTimeout(() => atualizarGrafico(idUsina, dados, myChart), 2000);
                 });
             } else {
                 console.error('Nenhum dado encontrado ou erro na API');
                 // Altere aqui o valor em ms se quiser que o gráfico atualize mais rápido ou mais devagar
-                proximaAtualizacao = setTimeout(() => atualizarGrafico(idAquario, dados, myChart), 2000);
+                proximaAtualizacao = setTimeout(() => atualizarGrafico(idUsina, dados, myChart), 2000);
             }
         })
             .catch(function (error) {
@@ -414,80 +440,121 @@
 
     }
 
+    function exibirDadosKpi(idUsina) {
+        fetch(`/medidas/exibirDadosKpi/${idUsina}`, { cache: 'no-store' }).then(function (response) {
+            if (response.ok) {
+                response.json().then(function (resposta) {
+                    console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
+                    sensores_criticos.innerHTML = `${resposta[0].qtdCritico}`
+                    sensores_moderados.innerHTML = `${resposta[0].qtdModerado}`
+                    sensores_leves.innerHTML = `${resposta[0].qtdLeve}`
+                    sensores_normais.innerHTML = `${resposta[0].qtdNormal}`
+                });
+            } else {
+                console.error('Nenhum dado encontrado ou erro na API');
+            }
 
+        })
+            .catch(function (error) {
+                console.error(`Erro na obtenção dos dados p/ gráfico: ${error.message}`);
+            });
 
+    }
 
-
-
-
-
-
-    function exibirAquariosDoUsuario() {
-        var aquarios = JSON.parse(sessionStorage.AQUARIOS);
-        aquarios.forEach(item => {
-            document.getElementById("btnAquario").innerHTML += `
-            <button class="btn-chart" onclick="exibirAquario(${item.id})" id="btnAquario${item.id}">${item.descricao}</button>
-            `
-
-            document.getElementById("graficos").innerHTML += `
-                <div id="grafico${item.id}" class="display-none">
-                    <h3 class="tituloGraficos">
-                        <span id="tituloAquario${item.id}">${item.descricao}</span>
-                    </h3>
-                    <div class="graph">
-                        <canvas id="myChartCanvas${item.id}"></canvas>
-                    </div>
-                    <div class="label-captura">
-                        <p id="avisoCaptura${item.id}" style="color: white"></p>
-                    </div>
-                </div>
-            `
-
-            obterDadosGrafico(item.id)
+    function atualizaKpi(dados) {
+        let leituras = [];
+        dados.datasets.forEach(dataset => {
+            let local = dataset.label;
+            let data = dataset.data[dataset.data.length - 1];
+            leituras.push({
+                local,
+                data
+            });
         });
 
-        if (aquarios.length > 0) {
-            exibirAquario(aquarios[0].id)
-        }
-    }
-
-    function alterarTitulo(idAquario) {
-        var tituloAquario = document.getElementById(`tituloAquario${idAquario}`)
-        var descricao = JSON.parse(sessionStorage.AQUARIOS).find(item => item.id == idAquario).descricao;
-        tituloAquario.innerHTML = "Últimas medidas do <span style='color: #e6005a'>" + descricao + "</span>"
-    }
-
-    function exibirAquario(idAquario) {
-        let todosOsGraficos = JSON.parse(sessionStorage.AQUARIOS);
-
-        for (i = 0; i < todosOsGraficos.length; i++) {
-            // exibindo - ou não - o gráfico
-            if (todosOsGraficos[i].id != idAquario) {
-                let elementoAtual = document.getElementById(`grafico${todosOsGraficos[i].id}`)
-                if (elementoAtual.classList.contains("display-block")) {
-                    elementoAtual.classList.remove("display-block")
+        for (let i = 0; i < leituras.length; i++) {
+            for (let j = 0; j < leituras.length - 1; j++) {
+                if (leituras[j].data < leituras[j + 1].data) {
+                    let auxiliar = leituras[j];
+                    leituras[j] = leituras[j + 1];
+                    leituras[j + 1] = auxiliar;
                 }
-                elementoAtual.classList.add("display-none")
-
-                // alterando estilo do botão
-                let btnAtual = document.getElementById(`btnAquario${todosOsGraficos[i].id}`)
-                if (btnAtual.classList.contains("btn-pink")) {
-                    btnAtual.classList.remove("btn-pink")
-                }
-                btnAtual.classList.add("btn-white")
             }
         }
 
-        // exibindo - ou não - o gráfico
-        let graficoExibir = document.getElementById(`grafico${idAquario}`)
-        graficoExibir.classList.remove("display-none")
-        graficoExibir.classList.add("display-block")
+        const kpi_vazamentosAtuais = document.getElementById("kpi_vazamentosAtuais");
+        let msg = '';
+        for (let i = 0; i < leituras.length; i++) {
+            const data = leituras[i].data;
+            if (data >= 5000) {
+                msg += `<div class="div_status">
+                        <div class="status_cabecalho">
+                            <div class="status_alerta">
+                                <div id="circulo_critico" class="circulo_status"></div>
+                                <p class="status_subtitulo info_kpi">${leituras[i].local}</p>
+                            </div>
+                            <span class="status_subtitulo">Vazamento Atual<br />
+                                <span id="vazamento_critico">${data} ppm</span>
+                            </span>
+                            <span class="status_subtitulo">Status<br />
+                                <span id="status_critico">Crítico</span>
+                            </span>
+                        </div>
+                    </div>`;
+            } else if (data >= 2000) {
+                msg += `<div class="div_status">
+                        <div class="status_cabecalho">
+                            <div class="status_alerta">
+                                <div id="circulo_moderado" class="circulo_status"></div>
+                                <p class="status_subtitulo info_kpi">${leituras[i].local}</p>
+                            </div>
+                            <span class="status_subtitulo">Vazamento Atual<br />
+                                <span id="vazamento_moderado">${data} ppm</span>
+                            </span>
+                            <span class="status_subtitulo">Status<br />
+                                <span id="status_moderado">Moderado</span>
+                            </span>
+                        </div>
+                    </div>`;
+            } else if (data >= 500) {
+                msg += `<div class="div_status">
+                        <div class="status_cabecalho">
+                            <div class="status_alerta">
+                                <div id="circulo_leve" class="circulo_status"></div>
+                                <p class="status_subtitulo info_kpi">${leituras[i].local}</p>
+                            </div>
+                            <span class="status_subtitulo">Vazamento Atual<br />
+                                <span id="vazamento_leve">${data} ppm</span>
+                            </span>
+                            <span class="status_subtitulo">Status<br />
+                                <span id="status_leve">Leve</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>`;
+            } else {
+                msg += `<div class="div_status">
+                        <div class="status_cabecalho">
+                            <div class="status_alerta">
+                                <div id="circulo_normal" class="circulo_status"></div>
+                                <p class="status_subtitulo info_kpi">${leituras[i].local}</p>
+                            </div>
+                            <span class="status_subtitulo">Vazamento Atual<br />
+                                <span id="vazamento_normal">${data} ppm</span>
+                            </span>
+                            <span class="status_subtitulo">Status<br />
+                                <span id="status_normal">Normal</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>`;
+            }
+        }
 
-        // alterando estilo do botão
-        let btnExibir = document.getElementById(`btnAquario${idAquario}`)
-        btnExibir.classList.remove("btn-white")
-        btnExibir.classList.add("btn-pink")
+        kpi_vazamentosAtuais.innerHTML = msg;
     }
+
+
 
     // O gráfico é construído com três funções:
     // 1. obterDadosGrafico -> Traz dados do Banco de Dados para montar o gráfico da primeira vez
@@ -500,33 +567,6 @@
 
     //     Se quiser alterar a busca, ajuste as regras de negócio em src/controllers
     //     Para ajustar o "select", ajuste o comando sql em src/models
-    function obterDadosGrafico(idAquario) {
-
-        alterarTitulo(idAquario)
-
-        if (proximaAtualizacao != undefined) {
-            clearTimeout(proximaAtualizacao);
-        }
-
-        fetch(`/medidas/ultimas/${idAquario}`, { cache: 'no-store' }).then(function (response) {
-            if (response.ok) {
-                response.json().then(function (resposta) {
-                    console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
-                    resposta.reverse();
-
-                    plotarGrafico(resposta, idAquario);
-
-                });
-            } else {
-                console.error('Nenhum dado encontrado ou erro na API');
-            }
-        })
-            .catch(function (error) {
-                console.error(`Erro na obtenção dos dados p/ gráfico: ${error.message}`);
-            });
-    }
-
-
 
 </script>
 
@@ -694,4 +734,132 @@
             },
         },
     });
+</script>
+    // new Chart(grafico_vazamentos, {
+    //     type: "line",
+    //     data: {
+    //         labels: ["00:00", "02:00", "04:00", "06:00", "08:00", "10:00"],
+    //         datasets: [
+    //             {
+    //                 label: "Armazenamento",
+    //                 data: [7302, 4533, 4364, 6758, 8675, 8433],
+    //                 borderWidth: 3,
+    //                 pointRadius: 2,
+    //                 backgroundColor: "rgb(112, 110, 231)",
+    //                 borderColor: "rgb(112, 110, 231)",
+    //             },
+    //             {
+    //                 label: "Purificação",
+    //                 data: [2538, 4737, 2353, 3643, 2352, 3787],
+    //                 borderWidth: 3,
+    //                 pointRadius: 2,
+    //                 backgroundColor: "rgb(85, 196, 174)",
+    //                 borderColor: "rgb(85, 196, 174)",
+    //             },
+    //             {
+    //                 label: "Compressor",
+    //                 data: [880, 170, 820, 580, 260, 340],
+    //                 borderWidth: 3,
+    //                 pointRadius: 2,
+    //                 backgroundColor: "rgb(255, 146, 138)",
+    //                 borderColor: "rgb(255, 146, 138)",
+    //             },
+    //         ],
+    //     },
+    //     options: {
+    //         responsive: true,
+    //         maintainAspectRatio: false,
+    //         plugins:
+    //         {
+    //             legend: {
+    //                 display: true,
+    //                 position: "bottom",
+    //                 labels: {
+    //                     color: "#333333",
+    //                     padding: 20,
+    //                     usePointStyle: true,
+    //                     pointStyle: "circle"
+    //                 }
+    //             },
+    //             annotation: {
+    //                 annotations: {
+    //                     Leve: {
+    //                         type: "line",
+    //                         yMin: 501,
+    //                         yMax: 501,
+    //                         borderColor: "green",
+    //                         borderWidth: 1,
+    //                         display: (context) => {
+    //                             return context.chart.data.datasets.some((dataset) =>
+    //                                 dataset.data.some(
+    //                                     (valor) =>
+    //                                         typeof valor === "number" &&
+    //                                         Number.isFinite(valor) &&
+    //                                         valor >= 501,
+    //                                 ),
+    //                             );
+    //                         },
+    //                     },
+    //                     Moderado: {
+    //                         type: "line",
+    //                         yMin: 2001,
+    //                         yMax: 2001,
+    //                         borderColor: "yellow",
+    //                         borderWidth: 1,
+    //                         display: (context) => {
+    //                             return context.chart.data.datasets.some((dataset) =>
+    //                                 dataset.data.some(
+    //                                     (valor) =>
+    //                                         typeof valor === "number" &&
+    //                                         Number.isFinite(valor) &&
+    //                                         valor >= 2001,
+    //                                 ),
+    //                             );
+    //                         },
+    //                     },
+    //                     Critico: {
+    //                         type: "line",
+    //                         yMin: 5001,
+    //                         yMax: 5001,
+    //                         borderColor: "red",
+    //                         borderWidth: 1,
+    //                         display: (context) => {
+    //                             return context.chart.data.datasets.some((dataset) =>
+    //                                 dataset.data.some(
+    //                                     (valor) =>
+    //                                         typeof valor === "number" &&
+    //                                         Number.isFinite(valor) &&
+    //                                         valor >= 5001,
+    //                                 ),
+    //                             );
+    //                         },
+    //                     },
+    //                 },
+    //             },
+    //             title: {
+    //                 display: true,
+    //                 text: "Vazamento em tempo real (ppm)",
+    //                 color: "#235347",
+    //                 font: {
+    //                     size: 18,
+    //                     weight: "bold",
+    //                 },
+    //                 padding: {
+    //                     top: 10,
+    //                     bottom: 20,
+    //                 },
+    //             },
+    //         },
+
+    //         scales: {
+    //             y: {
+    //                 beginAtZero: true,
+    //                 title: {
+    //                     display: true,
+    //                     text: "Vazamento (ppm)",
+    //                 },
+    //             },
+    //         },
+    //     },
+    // });
 </script>

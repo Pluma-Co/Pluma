@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35 35" width="35" height="35" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Arco do fone -->
+  <path d="M5.5 22v-6.5a12 12 0 0 1 24 0V22" />
+  <!-- Concha esquerda -->
+  <rect x="4" y="16" width="5.5" height="9" rx="2.5" />
+  <!-- Concha direita -->
+  <rect x="25.5" y="16" width="5.5" height="9" rx="2.5" />
+  <!-- Haste do microfone -->
+  <path d="M28.5 25v1.5a4 4 0 0 1-4 4H20" />
+  <!-- Ponta do microfone -->
+  <circle cx="18" cy="30.5" r="1.5" fill="#FFFFFF" stroke="none" />
+</svg>

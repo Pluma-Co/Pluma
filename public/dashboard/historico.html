@@ -5,6 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Histórico - Pluma</title>
+    <title>DashBoard - Pluma</title>
 
     <link rel="icon" type="image/png" href="../assets/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,6 +19,14 @@
 </head>
 
 <body class="historico-page" onload="validarSessao()">
+</head>
+
+<body onload="plotarUsinas(), pegarIdUsina()">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation"></script>
+
+
     <div id="sidebar">
         <div style="height: 82vh">
             <img id="sidebar_logo" src="../assets/logo_branca.png" alt="" />
@@ -35,6 +44,25 @@
                     </li>
                 </a>
                 <a href="./sensores.html">
+                <a href="dashboard.html">
+                    <li class="li_icons">
+                        <img src="../assets/icons/dashboard_branco.svg" class="sidebar_icons" />
+                        <p class="sidebar_paginas">Dashboard</p>
+                    </li>
+                </a>
+                <a href="analise.html">
+                    <li class="li_icons">
+                        <img src="../assets/icons/lupa_branco.png" class="sidebar_icons" />
+                        <p class="sidebar_paginas">Análise</p>
+                    </li>
+                </a>
+                <a href="">
+                    <li class="li_icons" style="background-color: #ffffff; color: #051f20">
+                        <img src="../assets/icons/historico_preto.svg" class="sidebar_icons" />
+                        <p class="sidebar_paginas">Histórico</p>
+                    </li>
+                </a>
+                <a href="">
                     <li class="li_icons">
                         <img src="../assets/icons/locais.svg" class="sidebar_icons" />
                         <p class="sidebar_paginas">Sensores</p>
@@ -70,6 +98,18 @@
                 <span class="header_span">Selecione a usina:</span>
                 <select id="select_usina">
                     <option selected>Thopen</option>
+                <p class="header_usuario">
+                    Olá, <span id="b_usuario"></span>!
+                </p>
+            </div>
+            <div id="header_usina">
+                <span class="header_span">Selecione a usina:</span>
+                <select id="select_usina" onchange="pegarIdUsina()">
+                    <!-- função plotarUsinas insere opções automaticamente  -->
+                </select>
+                <span class="header_span">Selecione o local:</span>
+                <select id="select_locais" onchange="pegarLocal()">
+                    <!-- função plotarSensor insere opções automaticamente  -->
                 </select>
             </div>
         </header>
@@ -103,3 +143,144 @@
 </body>
 
 </html>
+
+        <div class="tbHistorico">
+            <h1 class="tituloHistorico">Histórico de Vazamentos</h1>
+            <p class="subtituloHistorico">Vazamentos registrados na usina</p>
+
+            <table class="tabelaHistorico">
+                <thead>
+                    <tr>
+                        <th class="posicao">#</th>
+                        <th>Usina</th>
+                        <th>Local</th>
+                        <th>Vazamento Total</th>
+                        <th>Duração</th>
+                        <th>Data</th>
+                    </tr>
+                </thead>
+                <tbody id="corpoHistorico">
+
+                </tbody>
+            </table>
+
+            <p id="msgVazio" class="subtituloHistorico" hidden>Nenhum vazamento registrado.</p>
+        </div>
+
+    </main>
+</body>
+
+</html>
+
+
+
+<script>
+    b_usuario.innerHTML = sessionStorage.NOME_USUARIO;
+
+    let historicoCompleto = [];
+
+    // plota as usinas que possui relacao com o usuario
+    function plotarUsinas() {
+        let usinas = JSON.parse(sessionStorage.USINAS);
+        let tamanhoLista = usinas.length;
+
+        for (let i = 0; i < tamanhoLista; i++) {
+            if (i == 0) {
+                select_usina.innerHTML += `<option value="${usinas[i].id}" selected>${usinas[i].nome}</option>`
+            } else {
+                select_usina.innerHTML += `<option value="${usinas[i].id}" >${usinas[i].nome}</option>`
+            }
+        }
+    }
+
+    function plotarLocal(locais) {
+        select_locais.innerHTML = `<option value="todos" selected>Todos</option>`
+
+        for (let i = 0; i < locais.length; i++) {
+            select_locais.innerHTML += `<option value="${locais[i]}">${locais[i]}</option>`
+        }
+    }
+
+    // realiza primeira consulta com base na usina selecionada no select
+    function pegarIdUsina() {
+        let idUsina = select_usina.value;
+        listarHistorico(idUsina)
+    }
+
+    function pegarLocal() {
+        const localSelecionado = select_locais.value;
+
+        if (localSelecionado === "todos") {
+            exibirHistorico(historicoCompleto);
+            document.getElementById("msgVazio").hidden = historicoCompleto.length > 0;
+            return;
+        }
+
+        const listaFiltrada = historicoCompleto.filter(registro => registro.local === localSelecionado);
+        exibirHistorico(listaFiltrada);
+        document.getElementById("msgVazio").hidden = listaFiltrada.length > 0;
+    }
+
+function listarHistorico(idUsina) {
+    document.getElementById("corpoHistorico").innerHTML = "";
+    document.getElementById("msgVazio").hidden = true;
+
+    fetch(`/medidas/listarHistorico/${idUsina}`)
+        .then(function (resposta) {
+            if (resposta.status == 204) {
+                historicoCompleto = [];
+                plotarLocal([]);
+                exibirHistorico([]);
+                document.getElementById("msgVazio").hidden = false;
+                return null;
+            }
+
+            if (!resposta.ok) {
+                throw "Houve um erro na API! Código: " + resposta.status;
+            }
+
+            return resposta.json();
+        })
+        .then(function (lista) {
+            if (!lista) return;
+
+            historicoCompleto = lista;
+
+            const locaisUnicos = [...new Set(lista.map(item => item.local))];
+            plotarLocal(locaisUnicos);
+
+            exibirHistorico(historicoCompleto);
+            document.getElementById("msgVazio").hidden = historicoCompleto.length > 0;
+        })
+        .catch(function (erro) {
+            console.error(erro);
+        });
+}
+
+    // Monta a tabela. Para testar sem a API, chame no console do navegador:
+
+    function exibirHistorico(lista) {
+        var linhas = "";
+        document.getElementById("corpoHistorico").innerHTML = '';
+
+        let qtdRegistros = lista.length;
+        for (let i = 0; i < lista.length; i++) {
+            var registro = lista[i];
+
+            linhas += `
+                <tr class="">
+                    <td class="posicao">${qtdRegistros}</td>
+                    <td>${registro.usina}</td>
+                    <td>${registro.local}</td>
+                    <td>${registro.vazamento}</td>
+                    <td>${registro.duracao}</td>
+                    <td>${registro.data}</td>
+                </tr>
+            `;
+            qtdRegistros--;
+        }
+
+        document.getElementById("corpoHistorico").innerHTML = linhas;
+    }
+
+</script>
