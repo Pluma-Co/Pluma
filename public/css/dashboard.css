@@ -297,26 +297,15 @@ header {
 }
 
 #circulo_leve {
-    background-color: #706EE7;
+    background-color: #346B09;
 }
-
-#vazamento_normal,
-#status_normal {
-    font-weight: bolder;
-    color: #164636;
-}
-
-#circulo_normal {
-    background-color: #164636;
-}
-
 
 /* ---------- Histórico de vazamentos ---------- */
 .tbHistorico {
     margin: 2vh 2vw;
     padding: 0 25px 20px;
     height: calc(88vh);
-    overflow-y: auto;                  /* a rolagem precisa ficar aqui, o body tem overflow: hidden */
+    overflow-y: auto;
     border: 1px solid #00000030;
     border-radius: 10px;
     box-shadow: 0px 4px 4px #00000030;
@@ -340,7 +329,6 @@ header {
     font-size: 14px;
 }
 
-/* cabeçalho verde, fixo ao rolar */
 .tabelaHistorico th {
     position: sticky;
     top: 0;
@@ -357,7 +345,6 @@ header {
     border-bottom: 1px solid #00000015;
 }
 
-/* coluna do # */
 .tabelaHistorico .posicao {
     width: 50px;
     text-align: center;
@@ -367,7 +354,6 @@ td.posicao {
     color: #739086;
 }
 
-/* linhas alternadas e destaque ao passar o mouse */
 .tabelaHistorico tbody tr:nth-child(even) td {
     background-color: #f3f7f5;
 }
@@ -376,7 +362,6 @@ td.posicao {
     background-color: #e1ebe7;
 }
 
-/* mensagem de tabela vazia */
 #msgVazio {
     padding: 30px 0;
     text-align: center;
