@@ -910,3 +910,35 @@ nav a {
   padding-top: 15px;
   font-size: 12px;
 }
+
+.footer-divider {
+  width: 1px;
+  height: 90px;
+  background-color: rgba(255, 255, 255, 0.3);
+  margin: 0 20px;
+}
+
+.button-suporte {
+    display: flex;
+    flex-direction: column;
+    gap: 12px; 
+    justify-content: center;
+}
+
+.btn-suporte {
+    background-color: #ffffff;
+    color: #0e241b; 
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 12px 32px;
+    border-radius: 50px; 
+    text-align: center;
+    min-width: 180px;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-suporte:hover {
+    background-color: #e6ece9;
+    transform: scale(1.03);
+}
