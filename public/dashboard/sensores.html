@@ -100,18 +100,18 @@
                 <div id="lista_sensores">
 
 
-                <section class="sensores-grupo">
-                    <h2 class="sensores-grupo-titulo">
-                        Todos os sensores:
-                    </h2>
-                    <div class="sensores-grid" id="sensores_grid">
-                        
+                    <section class="sensores-grupo">
+                        <h2 class="sensores-grupo-titulo">
+                            Todos os sensores:
+                        </h2>
+                        <div class="sensores-grid" id="sensores_grid">
 
 
-                    </div>
-                </section>
 
-                    
+                        </div>
+                    </section>
+
+
                 </div>
             </div>
         </section>
@@ -160,21 +160,24 @@
                 .then(function (resposta) {
 
                     if (resposta.ok) {
-                    
+
                         resposta.json().then(function (resposta) {
-                        console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
-                        
+                            console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
 
-                        let listaSensores = resposta;
-                        let qtdItens = listaSensores.length;
 
-                        let msg = '';
-                        for(let i = 0; i < qtdItens; i++){
-                            let sensorAtual =listaSensores[i]
-                            let statusSensor = sensorAtual.ativo;
-                            if(statusSensor == 1){
-                                
-                                msg += `
+                            let listaSensores = resposta;
+                            let qtdItens = listaSensores.length;
+
+                            let msg = '';
+                            let totalAtivos = 0;
+                            let totalInativos = 0;
+                            for (let i = 0; i < qtdItens; i++) {
+                                let sensorAtual = listaSensores[i]
+                                let statusSensor = sensorAtual.ativo;
+                                if (statusSensor == 1) {
+                                    totalAtivos++;
+
+                                    msg += `
                                 <article class="sensores-sensor-card">
                                     <div class="sensores-sensor-header">
                                         <h3>Sensor ${sensorAtual.numeroSerie}</h3>
@@ -186,8 +189,9 @@
                                 `;
 
 
-                            }else{
-                                msg += `
+                                } else {
+                                    totalInativos++;
+                                    msg += `
                                 <article class="sensores-sensor-card">
                                     <div class="sensores-sensor-header">
                                         <h3>Sensor ${sensorAtual.id}</h3>
@@ -197,15 +201,19 @@
                                 </article>
                                 
                                 `;
+                                }
+
                             }
 
-                        }
+                            document.getElementById("kpi_total").innerHTML = qtdItens;
+                            document.getElementById("kpi_ativos").innerHTML = totalAtivos;
+                            document.getElementById("kpi_inativos").innerHTML = totalInativos;
+                            sensores_grid.innerHTML = msg;
 
-                        sensores_grid.innerHTML = msg;
-                    });
-                        
+                        });
 
-                    
+
+
                     }
 
                     throw new Error("Erro ao buscar sensores");
