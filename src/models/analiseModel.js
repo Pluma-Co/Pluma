@@ -3,7 +3,7 @@ var database = require("../database/config");
 function vazamentoTotal(idUsina, fatorM3, periodo) {
 
     var instrucaoSql = `SELECT 
-                            ROUND(SUM(v.vazamentoTotal) / ${fatorM3}, 2) AS totalVazamento
+                            IFNULL(ROUND(SUM(v.vazamentoTotal) / ${fatorM3}, 2),0) AS totalVazamento
                             FROM vazamento v
                         JOIN sensor s ON v.fkSensor = s.id
                         WHERE dataInicio >= ${periodo}
@@ -30,7 +30,7 @@ function qtdTotalVazamento(idUsina, periodo) {
 
 function maiorVazamento(idUsina, periodo) {
 
-    var instrucaoSql = `SELECT MAX(TIMESTAMPDIFF(HOUR, dataInicio, dataFim)) maiorTempoVazamento
+    var instrucaoSql = `SELECT IFNULL(MAX(TIMESTAMPDIFF(HOUR, dataInicio, dataFim)), 0) maiorTempoVazamento
                         FROM vazamento v
                         JOIN sensor s ON s.id = v.fkSensor
                         WHERE dataInicio >= ${periodo}
@@ -59,7 +59,7 @@ function graficoMes(idUsina, fatorM3) {
 
 function medioReparo(idUsina, periodo) {
 
-    var instrucaoSql = `SELECT TRUNCATE(AVG(TIMESTAMPDIFF(HOUR, dataInicio, dataFim)), 0) medioReparo
+    var instrucaoSql = `SELECT IFNULL(TRUNCATE(AVG(TIMESTAMPDIFF(HOUR, dataInicio, dataFim)), 0),0) medioReparo
                         FROM vazamento v
                         JOIN sensor s ON s.id = v.fkSensor
                         WHERE dataInicio >= ${periodo}
