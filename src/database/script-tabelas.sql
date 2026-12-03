@@ -625,3 +625,51 @@ SELECT
     s.ativo,
     s.dtInstalacao
 FROM sensor s;
+
+INSERT INTO medicao (indiceGas, dtMedicao, fkSensor) VALUES (350.00, '2026-12-03 15:15:00', 1);
+
+INSERT INTO medicao (indiceGas, dtMedicao, fkSensor) VALUES (1400.00, '2026-12-03 15:30:00', 1);
+
+INSERT INTO medicao (indiceGas, dtMedicao, fkSensor) VALUES (3200.00, '2026-12-03 16:30:00', 1);
+
+INSERT INTO medicao (indiceGas, dtMedicao, fkSensor) VALUES (6800.00, '2026-12-03 17:30:00', 1);
+
+INSERT INTO medicao (indiceGas, dtMedicao, fkSensor) VALUES (0.00, '2026-12-03 18:30:00', 1);
+
+INSERT INTO vazamento (vazamentoTotal, dataInicio, dataFim, fkSensor)
+    VALUES (11400.00, '2026-12-03 15:30:00', '2026-12-03 18:30:00', 1);
+
+INSERT INTO medicao (indiceGas, dtMedicao, fkSensor) VALUES (0.00, '2026-12-03 16:00:00', 3);
+
+INSERT INTO vazamento (vazamentoTotal, dataInicio, dataFim, fkSensor)
+    VALUES (42600.00, '2026-12-03 09:00:00', '2026-12-03 16:00:00', 3);
+
+
+INSERT INTO medicao (indiceGas, dtMedicao, fkSensor) VALUES (0.00, '2026-12-03 16:00:00', 2);
+
+INSERT INTO vazamento (vazamentoTotal, dataInicio, dataFim, fkSensor)
+    VALUES (13100.00, '2026-12-03 09:00:00', '2026-12-03 16:00:00', 2);
+
+INSERT INTO medicao (indiceGas, dtMedicao, fkSensor) VALUES (350.00, '2026-12-04 03:15:00', 1);
+
+INSERT INTO medicao (indiceGas, dtMedicao, fkSensor) VALUES (1400.00, '2026-12-04 03:30:00', 1);
+
+INSERT INTO medicao (indiceGas, dtMedicao, fkSensor) VALUES (3200.00, '2026-12-04 04:30:00', 1);
+
+INSERT INTO medicao (indiceGas, dtMedicao, fkSensor) VALUES (6800.00, '2026-12-04 05:30:00', 1);
+
+INSERT INTO medicao (indiceGas, dtMedicao, fkSensor) VALUES (0.00, '2026-12-04 06:30:00', 1);
+
+INSERT INTO vazamento (vazamentoTotal, dataInicio, dataFim, fkSensor)
+    VALUES (11400.00, '2026-12-04 03:30:00', '2026-12-04 06:30:00', 1);
+
+INSERT INTO medicao (indiceGas, dtMedicao, fkSensor) VALUES (0.00, '2026-12-04 04:00:00', 3);
+
+INSERT INTO vazamento (vazamentoTotal, dataInicio, dataFim, fkSensor)
+    VALUES (42600.00, '2026-12-04 01:00:00', '2026-12-04 04:00:00', 3);
+
+
+INSERT INTO medicao (indiceGas, dtMedicao, fkSensor) VALUES (0.00, '2026-12-04 04:00:00', 2);
+
+INSERT INTO vazamento (vazamentoTotal, dataInicio, dataFim, fkSensor)
+    VALUES (13100.00, '2026-12-04 02:00:00', '2026-12-04 7:00:00', 2);
