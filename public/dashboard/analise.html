@@ -464,7 +464,7 @@
 
     function atualizarTela() {
       let idUsina = select_usina.value;
-
+      dash_grafico_local.innerHTML = '<canvas id="grafico_local"></canvas>';
       if (periodo == 1) {
         descricao_gas_perdido.innerHTML = 'Hoje';
         descricao_vazamento_total.innerHTML = 'Hoje';
@@ -568,7 +568,7 @@
               vazamentosBarra.data.push(vazamentosLocal[i].total);
             }
 
-            dash_grafico_local.innerHTML = '<canvas id="grafico_local"></canvas>';
+            
             plotarGraficoVazamentos(vazamentosBarra);
           });
         } else {
