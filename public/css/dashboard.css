@@ -162,6 +162,12 @@ header {
 
 }
 
+.ancora-kpi {
+    font-size: 0.9vw;
+    color: #739086;
+    text-align: center;
+}
+
 .descricao_kpi {
     font-size: 0.9vw;
     color: #739086;
